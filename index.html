@@ -1,0 +1,1942 @@
+
+### Complete `index.html` — TAKUMÍ.jp (100% Complete & Ready to Run)
+
+Is poore code ko copy karke `index.html` naam se save karein aur browser mein open karein:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="TAKUMÍ.jp — Japanese seekho bilkul zero se, apni Hinglish bhasha mein. Complete JLPT N5 learning ecosystem for Indian beginners.">
+<title>TAKUMÍ.jp — Japanese Seekho Zero Se (Hinglish)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sakura:#E07A5F;--sakura-d:#C86348;--sakura-s:#FDEEE9;--cream:#FFF8F0;
+  --surf:#FFFFFF;--warm:#FDF2E6;--ink:#2B2B2B;--muted:#5E5A56;--bdr:#ECDCD0;
+  --mint:#A8D5BA;--mint-s:#EBF7F0;--mint-d:#236B44;--warn-bg:#FFF4DC;--warn-t:#8A5A00;
+  --err-bg:#FDECEB;--err-t:#B42318;--sh1:0 2px 8px rgba(43,43,43,.06);--sh2:0 8px 22px rgba(43,43,43,.09);
+  --ui:'Poppins',system-ui,-apple-system,sans-serif;--jp:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  --r:16px;--tr:.2s ease;
+}
+[data-theme="dark"]{
+  --sakura:#E88B72;--sakura-d:#F2A08A;--sakura-s:#352421;--cream:#17161A;
+  --surf:#222026;--warm:#2B2831;--ink:#F4EFEA;--muted:#B6AFA8;--bdr:#393540;
+  --mint:#74BA91;--mint-s:#1D3327;--mint-d:#9CE0B8;--warn-bg:#362D18;--warn-t:#F7CB73;
+  --err-bg:#3A2022;--err-t:#FCA5A5;--sh1:0 2px 10px rgba(0,0,0,.3);--sh2:0 10px 26px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--ui);background:var(--cream);color:var(--ink);line-height:1.58;min-height:100vh;overflow-x:hidden;padding-bottom:84px;background-image:radial-gradient(rgba(224,122,95,.07) 1px,transparent 1px);background-size:20px 20px}
+body.hide-romaji .romaji-h{display:none!important}
+.jp{font-family:var(--jp);letter-spacing:.02em}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+h1,h2,h3,h4{margin:0 0 8px;line-height:1.28}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800}
+h2{font-size:clamp(1.18rem,3vw,1.5rem);font-weight:700}
+h3{font-size:1.04rem;font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}.sm{font-size:.86rem}.xs{font-size:.76rem}
+
+/* Topbar & Nav */
+.topbar{position:sticky;top:0;z-index:100;height:62px;background:color-mix(in srgb,var(--surf) 93%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.12rem;border:none;background:none;cursor:pointer;padding:4px 0}
+.seal{width:34px;height:34px;border-radius:10px;background:var(--sakura);color:#fff;display:grid;place-items:center;font-family:var(--jp);font-weight:900;font-size:1.05rem;box-shadow:0 3px 10px rgba(224,122,95,.35)}
+.brand .acc{color:var(--sakura)}
+.dnav{display:none;align-items:center;gap:4px}
+.dnav button{border:none;background:none;padding:8px 13px;border-radius:999px;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer;transition:var(--tr)}
+.dnav button:hover,.dnav button.active{background:var(--sakura-s);color:var(--sakura-d)}
+.tact{display:flex;align-items:center;gap:6px}
+.pill{border:1px solid var(--bdr);background:var(--surf);padding:6px 10px;border-radius:999px;font-size:.76rem;font-weight:600;cursor:pointer;min-height:36px;transition:var(--tr)}
+.pill:hover,.pill.active{border-color:var(--sakura);background:var(--sakura-s);color:var(--sakura-d)}
+
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:120;height:66px;background:var(--surf);border-top:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.bnav button{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer}
+.bnav button .i{font-size:1.22rem;line-height:1}
+.bnav button.active{color:var(--sakura)}
+
+/* Layout & Cards */
+.main{max-width:1060px;margin:0 auto;padding:16px 14px 28px}
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;box-shadow:var(--sh1)}
+.warm{background:var(--warm);border:1px solid var(--bdr);border-radius:var(--r);padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.g2{display:grid;grid-template-columns:1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;min-height:44px;border-radius:12px;font-weight:600;font-size:.9rem;border:1px solid transparent;cursor:pointer;transition:var(--tr)}
+.btn-p{background:var(--sakura);color:#fff}.btn-p:hover{background:var(--sakura-d)}
+.btn-s{background:var(--warm);border-color:var(--bdr)}.btn-s:hover{border-color:var(--sakura);color:var(--sakura-d)}
+.btn-m{background:var(--mint-s);color:var(--mint-d);border-color:var(--mint)}
+.btn-g{background:transparent;color:var(--muted);border-color:var(--bdr)}.btn-g:hover{color:var(--ink);border-color:var(--ink)}
+.btn-d{background:var(--err-bg);color:var(--err-t)}
+.btn-sm{padding:6px 12px;min-height:36px;font-size:.8rem;border-radius:10px}
+
+.abtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:42px;padding:7px 13px;border-radius:999px;border:1px solid var(--sakura);background:var(--sakura-s);color:var(--sakura-d);font-weight:700;font-size:.82rem;cursor:pointer;transition:var(--tr)}
+.abtn:hover{background:var(--sakura);color:#fff}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warm);border:1px solid var(--bdr)}
+.b-sak{background:var(--sakura-s);color:var(--sakura-d);border-color:transparent}
+.b-mint{background:var(--mint-s);color:var(--mint-d);border-color:transparent}
+.b-warn{background:var(--warn-bg);color:var(--warn-t);border-color:transparent}
+
+.pbar{width:100%;height:9px;background:var(--warm);border-radius:999px;overflow:hidden;border:1px solid var(--bdr)}
+.pfill{height:100%;background:linear-gradient(90deg,var(--sakura),#EE9D86);border-radius:999px;transition:width .35s ease}
+.pfill.mint{background:linear-gradient(90deg,#55AD7B,var(--mint))}
+
+.callout{border-radius:12px;padding:12px 14px;border-left:4px solid var(--sakura);background:var(--sakura-s);font-size:.89rem}
+.callout.tip{border-left-color:var(--mint-d);background:var(--mint-s)}
+.callout.mistake{border-left-color:#D97706;background:var(--warn-bg)}
+.callout.err{border-left-color:var(--err-t);background:var(--err-bg);color:var(--err-t)}
+.ctitle{font-weight:700;margin-bottom:3px}
+
+.hero{background:linear-gradient(135deg,var(--surf) 0%,var(--sakura-s) 100%);border:1px solid var(--bdr);border-radius:22px;padding:22px 18px;position:relative;overflow:hidden;box-shadow:var(--sh2)}
+.hdeco{position:absolute;right:-8px;top:-12px;font-family:var(--jp);font-size:5.8rem;font-weight:900;color:var(--sakura);opacity:.08;pointer-events:none;user-select:none}
+.stat{background:var(--surf);border:1px solid var(--bdr);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.snum{font-size:1.38rem;font-weight:800;color:var(--sakura);line-height:1.15}
+
+.ucard{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;transition:var(--tr);box-shadow:var(--sh1)}
+.ucard:hover{border-color:var(--sakura);transform:translateY(-2px)}
+.unum{display:inline-flex;padding:3px 9px;border-radius:7px;background:var(--sakura);color:#fff;font-size:.72rem;font-weight:800}
+.chbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--bdr);cursor:pointer;text-align:left;width:100%;transition:var(--tr)}
+.chbtn:hover{border-color:var(--sakura);background:var(--sakura-s)}
+.chbtn.done{border-color:var(--mint)}
+
+/* 3D Flip Card */
+.stage{perspective:1200px;width:100%;max-width:450px;margin:0 auto}
+.fcard{position:relative;width:100%;min-height:395px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.fcard.flipped{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surf);border:2px solid var(--bdr);border-radius:20px;padding:20px 18px;box-shadow:var(--sh2);display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto}
+.fback{transform:rotateY(180deg);border-color:var(--sakura)}
+.kgiant{font-family:var(--jp);font-size:clamp(4.4rem,15vw,6.2rem);font-weight:700;line-height:1.05;text-align:center}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.kmini{background:var(--surf);border:1.5px solid var(--bdr);border-radius:13px;padding:8px 5px;text-align:center;cursor:pointer;transition:var(--tr)}
+.kmini:hover{border-color:var(--sakura)}
+.kmini.learned{background:var(--mint-s);border-color:var(--mint)}
+.kmini.active{border-color:var(--sakura);box-shadow:0 0 0 3px var(--sakura-s)}
+.kmini .c{font-family:var(--jp);font-size:1.75rem;font-weight:700;display:block;line-height:1.2}
+
+/* Quiz */
+.qopt{width:100%;text-align:left;padding:13px 15px;min-height:50px;border-radius:13px;border:2px solid var(--bdr);background:var(--surf);font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:var(--tr)}
+.qopt:hover:not(:disabled){border-color:var(--sakura);background:var(--sakura-s)}
+.qopt.ok{border-color:var(--mint-d);background:var(--mint-s);color:var(--mint-d)}
+.qopt.no{border-color:var(--err-t);background:var(--err-bg);color:var(--err-t)}
+.tbank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border-radius:13px;border:2px dashed var(--bdr);background:var(--warm)}
+.wtile{padding:8px 13px;border-radius:10px;border:1.5px solid var(--sakura);background:var(--surf);font-weight:700;cursor:pointer;min-height:40px;font-size:.98rem}
+
+/* Writing Canvas */
+.cwrap{position:relative;width:100%;max-width:300px;aspect-ratio:1/1;margin:0 auto;border-radius:16px;border:2px solid var(--bdr);background:var(--surf);overflow:hidden;touch-action:none}
+.cgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,transparent calc(50% - 1px),var(--bdr) 50%,transparent calc(50% + 1px)),linear-gradient(to bottom,transparent calc(50% - 1px),var(--bdr) 50%,transparent calc(50% + 1px))}
+.cghost{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--jp);font-size:11.5rem;font-weight:700;color:var(--sakura);opacity:.14;pointer-events:none;user-select:none;line-height:1}
+#wCanvas{position:relative;z-index:2;width:100%;height:100%;display:block;cursor:crosshair}
+
+.inp,.sel{width:100%;padding:10px 13px;min-height:44px;border-radius:11px;border:1.5px solid var(--bdr);background:var(--surf);font-size:.92rem}
+.inp:focus,.sel:focus{border-color:var(--sakura);outline:none}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tbtn{flex-shrink:0;padding:7px 13px;min-height:36px;border-radius:999px;border:1px solid var(--bdr);background:var(--surf);font-weight:600;font-size:.8rem;cursor:pointer}
+.tbtn.active{background:var(--sakura);color:#fff;border-color:var(--sakura)}
+.bubble{padding:12px 14px;border-radius:14px;border:1px solid var(--bdr);background:var(--surf);max-width:92%}
+.bubble.b{margin-left:auto;background:var(--sakura-s)}
+.twrap{overflow-x:auto;border-radius:12px;border:1px solid var(--bdr)}
+table{width:100%;border-collapse:collapse;background:var(--surf);font-size:.86rem}
+th,td{padding:9px 11px;border-bottom:1px solid var(--bdr);text-align:left}
+th{background:var(--warm);font-weight:700}
+
+.vban{display:none;margin-bottom:12px}.vban.show{display:block}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:.83rem;font-weight:600;box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:.25s;z-index:300;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.mback{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:400}.mback.open{display:flex}
+.mbox{background:var(--surf);border-radius:18px;padding:20px;max-width:420px;width:100%;border:1px solid var(--bdr);box-shadow:var(--sh2)}
+
+@media(min-width:768px){
+  body{padding-bottom:32px}
+  .dnav{display:flex}.bnav{display:none}.toast{bottom:22px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .main{padding:22px 22px 44px}.hero{padding:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar" role="banner">
+  <button class="brand" onclick="App.go('home')" aria-label="TAKUMÍ.jp Home">
+    <span class="seal" aria-hidden="true">匠</span><span>TAKUMÍ<span class="acc">.jp</span></span>
+  </button>
+  <nav class="dnav" aria-label="Main Navigation">
+    <button data-nav="home" onclick="App.go('home')">Home</button>
+    <button data-nav="learn" onclick="App.go('learn')">Seekho</button>
+    <button data-nav="quiz" onclick="App.go('quiz')">Quiz & Lab</button>
+    <button data-nav="cards" onclick="App.go('cards')">Flashcards</button>
+    <button data-nav="guide" onclick="App.go('guide')">Beginner Guide</button>
+    <button data-nav="profile" onclick="App.go('profile')">Profile</button>
+  </nav>
+  <div class="tact">
+    <button id="romBtn" class="pill" onclick="App.toggleRomaji()" title="Hide or Show Romaji">Aa Romaji</button>
+    <button id="thmBtn" class="pill" onclick="App.toggleTheme()" aria-label="Toggle Theme">🌙</button>
+  </div>
+</header>
+
+<main class="main" role="main">
+  <div id="vban" class="vban callout mistake" role="status">
+    <div class="ctitle">🔊 Japanese Voice Notice</div>
+    <div>Aapke browser mein Japanese voice nahi hai. Chrome try karein ya device settings mein Japanese speech voice install karein.</div>
+  </div>
+  <div id="view"></div>
+</main>
+
+<nav class="bnav" aria-label="Mobile Navigation">
+  <button data-nav="home" onclick="App.go('home')"><span class="i">🏠</span><span>Home</span></button>
+  <button data-nav="learn" onclick="App.go('learn')"><span class="i">📘</span><span>Seekho</span></button>
+  <button data-nav="quiz" onclick="App.go('quiz')"><span class="i">🎯</span><span>Quiz</span></button>
+  <button data-nav="cards" onclick="App.go('cards')"><span class="i">🃏</span><span>Cards</span></button>
+  <button data-nav="profile" onclick="App.go('profile')"><span class="i">👤</span><span>Profile</span></button>
+</nav>
+
+<div id="modal" class="mback" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <h3 id="mTitle">Confirm</h3>
+    <p id="mMsg" class="muted sm"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn btn-g btn-sm" onclick="App.closeModal()">Cancel</button>
+      <button id="mOk" class="btn btn-d btn-sm">Confirm</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ==================== 1. UTILITIES ==================== */
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const shuf = (a) => { const x=[...a]; for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];} return x; };
+const today = () => new Date().toISOString().slice(0,10);
+
+const mkKana = (script, rowId, arr) => arr.map((d) => ({
+  id:`${script}_${d[1]}_${d[0]}`, script, rowId, char:d[0], romaji:d[1], pron:d[2], indian:d[3],
+  strokes:d[4], guide:d[5], mnem:d[6], exW:d[7], exR:d[8], exM:d[9], exU:d[10],
+  sent:d[11], sRom:d[12], sHi:d[13], pair:d[14]||''
+}));
+
+/* ==================== 2. CENTRALIZED LESSONS DATA ==================== */
+const H_ROWS = [
+  {id:'h-a',title:'あ-row (あ い う え お)',sub:'5 Basic Vowels',tip:'Japanese mein sirf 5 pure vowels hain aur inki awaaz kabhi nahi badalti!',mistake:'う (u) bolte waqt lips zyada gol mat karo — relaxed "u" bolo.',
+   chars:mkKana('hiragana','h-a',[
+    ['あ','a','Chhota "aa"','Hindi अ/आ ke beech',3,'1:Top horiz. 2:Vert curve. 3:Bottom loop.','Apple (あ) ke upar stem!','あめ','ame','Baarish/Candy','Weather ya sweets ke liye.','あめが ふります。','Ame ga furimasu.','Baarish ho rahi hai.','ア'],
+    ['い','i','Saaf "ee"','Hindi इ (India)',2,'1:Left curve+hook. 2:Right short curve.','Do eels (ii) saath tair rahi hain!','いぬ','inu','Dog (Kutta)','Pet animal ke liye.','いぬが すきです。','Inu ga suki desu.','Mujhe dog pasand hai.','イ'],
+    ['う','u','Relaxed "oo"','Hindi उ (flat lips)',2,'1:Top slant dash. 2:Right-to-left curve.','Pet mein punch pada — "Uuu!"','うみ','umi','Samundar (Sea)','Beach/travel word.','うみは ひろいです。','Umi wa hiroi desu.','Samundar bada hai.','ウ'],
+    ['え','e','Clear "eh"','Hindi ए (ek)',2,'1:Top dash. 2:Z-zigzag + curve.','Energy se bhaagta "E"!','えき','eki','Railway Station','Travel ka sabse zaroori word.','えきは どこですか。','Eki wa doko desu ka.','Station kahan hai?','エ'],
+    ['お','o','Gol "oh"','Hindi ओ (ok)',3,'1:Short horiz. 2:Vert+loop. 3:Right dash.','Golf ball (O) + side flag!','おちゃ','ocha','Green Tea (Chai)','Japanese polite chai word.','おちゃを のみます。','Ocha wo nomimasu.','Main chai peeta hoon.','オ']
+  ])},
+  {id:'h-ka',title:'か-row (か き く け こ)',sub:'K-sound characters',tip:'Har row mein wahi 5 vowels repeat hote hain: ka, ki, ku, ke, ko!',mistake:'か ko "kha" nahi, saaf Hindi "क" bolo.',
+   chars:mkKana('hiragana','h-ka',[
+    ['か','ka','Saaf "ka"','Hindi क',3,'1:Horiz+hook. 2:Slant vert. 3:Right dash.','Blade wood ko KAat raha hai!','かさ','kasa','Chhata (Umbrella)','Baarish mein useful.','かさを もっています。','Kasa wo motte imasu.','Mere paas chhata hai.','カ'],
+    ['き','ki','Saaf "ki"','Hindi कि',4,'1-2:Two horiz. 3:Slant vert. 4:Bottom smile.','Purani chaabi (KEY = き)!','き','ki','Ped (Tree)','Nature word.','おおきい きです。','Ookii ki desu.','Yeh bada ped hai.','キ'],
+    ['く','ku','Saaf "ku"','Hindi कु',1,'1:Ek stroke mein "<" angle.','Cuckoo (く) ki chonch "<"!','くつ','kutsu','Shoes (Joote)','Ghar ke bahar utarne ke liye.','あたらしい くつです。','Atarashii kutsu desu.','Yeh naye joote hain.','ク'],
+    ['け','ke','Saaf "ke"','Hindi के',3,'1:Left vert+hook. 2:Horiz. 3:Right curve.','Ek KEG ya darwaza!','けさ','kesa','Aaj subah','Subah ki baat ke liye.','けさ コーヒーを のみました。','Kesa koohii wo nomimashita.','Aaj subah coffee pi.','ケ'],
+    ['こ','ko','Saaf "ko"','Hindi को',2,'1:Top curved line. 2:Bottom curved line.','Do KOI fish upar-neeche!','こども','kodomo','Bachcha (Child)','Family basic word.','こどもが あそんでいます。','Kodomo ga asonde imasu.','Bachcha khel raha hai.','コ']
+  ])},
+  {id:'h-sa',title:'さ-row (さ し す せ そ)',sub:'S-sound + special し (shi)',tip:'Japanese mein "si" nahi hota — し ko "shi" bolte hain!',mistake:'し ko "si" mat padho, soft "शि" (Shiv jaisa) bolo.',
+   chars:mkKana('hiragana','h-sa',[
+    ['さ','sa','Saaf "sa"','Hindi स',3,'1:Horiz. 2:Slant vert. 3:Bottom curve.','き se 1 line kam — SA!','さかな','sakana','Fish (Machhli)','Food word.','さかなを たべます。','Sakana wo tabemasu.','Main fish khata hoon.','サ'],
+    ['し','shi','Soft "shi"','Hindi शि',1,'1:Down + right up curve.','SHE ke lambe baal ya hook!','しろ','shiro','White (Safed)','Color word.','しろい シャツです。','Shiroi shatsu desu.','Yeh safed shirt hai.','シ'],
+    ['す','su','Soft "su"','Hindi सु',2,'1:Horiz. 2:Vert+loop+tail.','Swing par jhoolte hue "SUuu"!','すし','sushi','Sushi','Famous Japanese dish.','すしが すきです。','Sushi ga suki desu.','Mujhe sushi pasand hai.','ス'],
+    ['せ','se','Saaf "se"','Hindi से',3,'1:Horiz. 2:Right hook. 3:Left vert+right turn.','SEy (say) bolta munh!','せんせい','sensei','Teacher / Guruji','Respect word.','たなかさんは せんせいです。','Tanaka-san wa sensei desu.','Tanaka ji teacher hain.','セ'],
+    ['そ','so','Saaf "so"','Hindi सो',1,'1:Top Z + bottom C curve.','SEW (silai) ka zigzag dhaga!','そら','sora','Sky (Aasmaan)','Nature word.','そらが あおいです。','Sora ga aoi desu.','Aasmaan neela hai.','ソ']
+  ])},
+  {id:'h-ta',title:'た-row (た ち つ て と)',sub:'T-sound + ち (chi) & つ (tsu)',tip:'Do special sounds: ち (chi) aur つ (tsu). Audio zaroor suno!',mistake:'Japanese T = soft "त" (not ट). つ ko "tu" nahi "tsu" (त्सु) bolo.',
+   chars:mkKana('hiragana','h-ta',[
+    ['た','ta','Soft "ta"','Hindi त',4,'1:Horiz. 2:Slant vert. 3-4:Right こ.','Seedha "t + a" = TA!','たべる','taberu','Khana (To eat)','Core daily verb.','ごはんを たべます。','Gohan wo tabemasu.','Main khana khata hoon.','タ'],
+    ['ち','chi','Soft "chi"','Hindi चि',2,'1:Horiz. 2:Number 5 curve.','5 rupaye ki CHIp (ち)!','ちず','chizu','Map (Naksha)','Travel word.','ちずを みます。','Chizu wo mimasu.','Main map dekhta hoon.','チ'],
+    ['つ','tsu','Crisp "tsu"','Hindi त्सु',1,'1:Big smooth wave curve.','TSUnami ki badi lehar!','つき','tsuki','Moon (Chaand)','Night sky word.','つきが きれいです。','Tsuki ga kirei desu.','Chaand sundar hai.','ツ'],
+    ['て','te','Soft "te"','Hindi ते',1,'1:Top horiz + C curve.','Haath (Japanese mein te = hand)!','て','te','Haath (Hand)','Body part word.','てを あらいます。','Te wo araimasu.','Main haath dhota hoon.','テ'],
+    ['と','to','Soft "to"','Hindi तो',2,'1:Short slant. 2:Round curve.','TOe (angutha) mein kaanta!','ともだち','tomodachi','Dost (Friend)','Daily conversation word.','いい ともだちです。','Ii tomodachi desu.','Achhe dost hain.','ト']
+  ])},
+  {id:'h-na',title:'な-row (な に ぬ ね の)',sub:'N-sound characters',tip:'の (no) Hindi ke "ka/ki/ke" ka kaam karta hai!',mistake:'ぬ (loop end) aur ね (left straight line) ka farq dhyan se dekho.',
+   chars:mkKana('hiragana','h-na',[
+    ['な','na','Saaf "na"','Hindi न',4,'1:Horiz. 2:Slant. 3:Right dash. 4:Vert+loop.','NUn cross ke paas — NA!','なまえ','namae','Naam (Name)','Intro word.','なまえは なんですか。','Namae wa nan desu ka.','Aapka naam kya hai?','ナ'],
+    ['に','ni','Saaf "ni"','Hindi नि',3,'1:Left vert. 2-3:Right こ.','KNEe (ghutna) side view!','にほん','nihon','Japan','Country name.','にほんに いきたいです。','Nihon ni ikitai desu.','Japan jaana chahta hoon.','ニ'],
+    ['ぬ','nu','Saaf "nu"','Hindi नु',2,'1:Slant curve. 2:Big loop+small knot.','Chopstick mein NOOdles!','ぬの','nuno','Kapda (Cloth)','Basic noun.','あかい ぬのです。','Akai nuno desu.','Laal kapda hai.','ヌ'],
+    ['ね','ne','Saaf "ne"','Hindi ने',2,'1:Left vert. 2:Zigzag+curve+loop.','NEko (billi) poonchh mod kar soyi!','ねこ','neko','Billi (Cat)','Popular pet word.','ねこが ねています。','Neko ga nete imasu.','Billi so rahi hai.','ネ'],
+    ['の','no','Saaf "no"','Hindi नो',1,'1:Single spiral circle.','NO-parking gol sign!','のむ','nomu','Peena (To drink)','Daily verb.','みずを のみます。','Mizu wo nomimasu.','Main paani peeta hoon.','ノ']
+  ])},
+  {id:'h-ha',title:'は-row (は ひ ふ へ ほ)',sub:'H-sound + soft ふ (fu)',tip:'ふ (fu) mein daant honth par mat lagao — halki phoonk nikalo!',mistake:'Particle は ko "wa" padhte hain, par normal words (はな) mein "ha"!',
+   chars:mkKana('hiragana','h-ha',[
+    ['は','ha','Saaf "ha"','Hindi ह',3,'1:Left vert+hook. 2:Horiz. 3:Right vert+loop.','H + a = HA-ha!','はな','hana','Phool (Flower)','Nature word.','きれいな はなです。','Kirei na hana desu.','Sundar phool hai.','ハ'],
+    ['ひ','hi','Saaf "hi"','Hindi हि',1,'1:Big U-smile curve.','Muskurata honth "HEE-hee"!','ひと','hito','Insaan (Person)','Common noun.','やさしい ひとです。','Yasashii hito desu.','Dayalu insaan hain.','ヒ'],
+    ['ふ','fu','Soft "fu/hu"','Halki phoonk',4,'1:Top dash. 2:Mid curve. 3:Left dash. 4:Right dash.','Mount FUji aur badal!','ふゆ','fuyu','Winter (Sardi)','Season word.','ふゆは さむいです。','Fuyu wa samui desu.','Sardi thandi hoti hai.','フ'],
+    ['へ','he','Saaf "he"','Hindi हे',1,'1:Up-down mountain peak.','HEaven ki taraf arrow "^"!','へや','heya','Kamra (Room)','Home word.','わたしの へやです。','Watashi no heya desu.','Mera kamra hai.','ヘ'],
+    ['ほ','ho','Saaf "ho"','Hindi हो',4,'1:Left vert. 2-3:Two horiz. 4:Vert+loop.','Santa topi lagakar bola "HO-ho"!','ほん','hon','Kitaab (Book)','Study word.','にほんごの ほんです。','Nihongo no hon desu.','Japanese ki kitaab hai.','ホ']
+  ])},
+  {id:'h-ma',title:'ま-row (ま み む め も)',sub:'M-sound characters',tip:'ま mein left vertical line nahi hoti (ほ mein hoti hai).',mistake:'め (clean end) aur ぬ (loop end) mein confuse mat hona.',
+   chars:mkKana('hiragana','h-ma',[
+    ['ま','ma','Saaf "ma"','Hindi म',3,'1-2:Two horiz. 3:Center vert+loop.','Ship ka MAst (2 lines)!','まち','machi','Shehar (Town)','Place word.','しずかな まちです。','Shizuka na machi desu.','Shaant shahar hai.','マ'],
+    ['み','mi','Saaf "mi"','Hindi मि',2,'1:2-shape+loop. 2:Right curve.','21 saal kaun hua? ME (み)!','みず','mizu','Paani (Water)','Essential word.','みずを ください。','Mizu wo kudasai.','Please paani dijiye.','ミ'],
+    ['む','mu','Saaf "mu"','Hindi मु',3,'1:Horiz. 2:Vert+loop+up curve. 3:Top dash.','Cow ka chehra — "MOO"!','むし','mushi','Keeda (Insect)','Nature word.','ちいさい むしです。','Chiisai mushi desu.','Chhota keeda hai.','ム'],
+    ['め','me','Saaf "me"','Hindi मे',2,'1:Slant curve. 2:Clean loop (no knot).','Aankh (Japanese me = eye)!','めがね','megane','Chashma (Glasses)','Daily item.','めがねを かけます。','Megane wo kakemasu.','Chashma pehenta hoon.','メ'],
+    ['も','mo','Saaf "mo"','Hindi मो',3,'1:J-hook. 2-3:Two horiz lines.','Fishing hook par MOre worms!','もり','mori','Jungle (Forest)','Nature word.','もりを あるきます。','Mori wo arukimasu.','Jungle mein chalta hoon.','モ']
+  ])},
+  {id:'h-ya',title:'や-row (や ゆ よ)',sub:'Sirf 3 characters',tip:'Modern Japanese mein sirf ya, yu, yo hote hain (yi/ye nahi)!',mistake:'Aage chhote ゃ ゅ ょ Youon banane mein yahi 3 kaam aayenge.',
+   chars:mkKana('hiragana','h-ya',[
+    ['や','ya','Saaf "ya"','Hindi य',3,'1:Loop curve. 2:Top dash. 3:Slant vert.','YAk ke seeng!','やま','yama','Pahad (Mountain)','Nature word.','たかい やまです。','Takai yama desu.','Ooncha pahad hai.','ヤ'],
+    ['ゆ','yu','Saaf "yu"','Hindi यु',2,'1:Vert+round curve. 2:Center vert.','Japan hot spring (onsen) sign ゆ!','ゆき','yuki','Barf (Snow)','Winter word.','ゆきが ふっています。','Yuki ga futte imasu.','Barf gir rahi hai.','ユ'],
+    ['よ','yo','Saaf "yo"','Hindi यो',2,'1:Short right horiz. 2:Vert+loop.','Latakta hua YO-yo!','よる','yoru','Raat (Night)','Time word.','よる べんきょうします。','Yoru benkyou shimasu.','Raat ko padhta hoon.','ヨ']
+  ])},
+  {id:'h-ra',title:'ら-row (ら り る れ ろ)',sub:'Soft Japanese R/L sound',tip:'Jeebh ko upar halka sa tap karo — soft R aur L ke beech ki awaaz!',mistake:'Heavy rolling "र" mat bolo, halki tap rakho.',
+   chars:mkKana('hiragana','h-ra',[
+    ['ら','ra','Soft "ra/la"','Halka र/ल',2,'1:Top dash. 2:Vert+round 5-curve.','RAbbit ke kaan aur gol pet!','らいねん','rainen','Next year','Future time.','らいねん にほんへ いきます。','Rainen Nihon e ikimasu.','Agle saal Japan jaunga.','ラ'],
+    ['り','ri','Soft "ri/li"','Halka रि/लि',2,'1:Left short+hook. 2:Right long curve.','Do behti RIvers!','りんご','ringo','Seb (Apple)','Fruit word.','あかい りんごです。','Akai ringo desu.','Laal seb hai.','リ'],
+    ['る','ru','Soft "ru/lu"','Halka रु/लु',1,'1:Number 3 + andar chhota loop.','3 ke andar RUby pakdi hai!','るす','rusu','Ghar par na hona','Phone/home word.','いま るすです。','Ima rusu desu.','Abhi ghar par nahi hain.','ル'],
+    ['れ','re','Soft "re/le"','Halka रे/ले',2,'1:Vert. 2:Zigzag+outward kick.','Bahar bhaagne ko REady!','れきし','rekishi','History (Itihaas)','Subject word.','れきしが すきです。','Rekishi ga suki desu.','History pasand hai.','レ'],
+    ['ろ','ro','Soft "ro/lo"','Halka रो/लो',1,'1:Simple number 3 (no loop).','RUby kho gayi toh RO raha hai!','ろく','roku','Six (6)','Number word.','ろくじに おきます。','Roku-ji ni okimasu.','6 baje uthta hoon.','ロ']
+  ])},
+  {id:'h-wa',title:'わ-row (わ を)',sub:'wa aur object particle を',tip:'を (wo/o) sirf grammar object particle ke liye use hota hai!',mistake:'わ (round inward), れ (kick outward), ね (loop end) ka farq yaad rakho.',
+   chars:mkKana('hiragana','h-wa',[
+    ['わ','wa','Soft "wa"','Hindi व',2,'1:Vert. 2:Zigzag+big round curve.','White swan / WAsp curve!','わたし','watashi','Main (I / Me)','Pronoun.','わたしは がくせいです。','Watashi wa gakusei desu.','Main student hoon.','ワ'],
+    ['を','wo/o','Soft "o"','Almost ओ',3,'1:Horiz. 2:Slant+curve. 3:Bottom C-curve.','Gaddhe mein gira — "WHOA!"','みずを','mizu wo','Paani ko','Object particle.','ほんを よみます。','Hon wo yomimasu.','Kitaab padhta hoon.','ヲ']
+  ])},
+  {id:'h-n',title:'Special Character ん (n)',sub:'Akela consonant bina vowel ke!',tip:'ん kabhi word ke shuru mein nahi aata — hamesha beech ya end mein!',mistake:'ん ko jaldi mein kha mat jao, isko 1 poora beat do.',
+   chars:mkKana('hiragana','h-n',[
+    ['ん','n','Nasal "n/m"','Hindi ं / न',1,'1:Slant down + hump + tail up.','English cursive "h/n" jaisa!','にほん','nihon','Japan','46th basic Hiragana!','にほんごを べんきょうします。','Nihongo wo benkyou shimasu.','Main Japanese padhta hoon.','ン']
+  ])}
+];
+
+const K_ROWS = [
+  {id:'k-a',title:'ア-row (ア イ ウ エ オ)',sub:'Katakana 5 vowels — sharp & angular',tip:'Katakana se foreign words (India, Coffee, Camera) aur aapke apne naam likhte hain!',mistake:'ア (curved leg) aur マ (small slant dash) ko dhyan se dekho.',
+   chars:mkKana('katakana','k-a',[
+    ['ア','a','Saaf "a"','Hindi अ/आ',2,'1:Horiz+hook. 2:Curved leg.','Axe (kulhadi) = ア!','アイス','aisu','Ice cream','Loanword.','アイスが すきです。','Aisu ga suki desu.','Ice cream pasand hai.','あ'],
+    ['イ','i','Saaf "i"','Hindi इ',2,'1:Slant. 2:Center vert.','Painting Easel = イ!','インド','indo','India (Bharat)','Desh ka naam!','わたしは インドじんです。','Watashi wa Indo-jin desu.','Main Indian hoon.','い'],
+    ['ウ','u','Relaxed "u"','Hindi उ',3,'1:Top dash. 2:Left tick. 3:Horiz+curve.','Hiragana う ka boxy bhai!','ウイルス','uirusu','Virus','Loanword.','きをつけてください。','Ki wo tsukete kudasai.','Dhyan rakhiye.','う'],
+    ['エ','e','Saaf "e"','Hindi ए',3,'1:Top horiz. 2:Vert. 3:Bottom horiz.','Elevator beam "I" = E!','エアコン','eakon','AC (Air Con)','Daily word.','エアコンを つけます。','Eakon wo tsukemasu.','AC chalu karta hoon.','え'],
+    ['オ','o','Saaf "o"','Hindi ओ',3,'1:Horiz. 2:Vert+hook. 3:Left slant.','Opera singer pose = O!','オレンジ','orenji','Orange (Santra)','Fruit/juice.','オレンジを たべます。','Orenji wo tabemasu.','Santra khata hoon.','お']
+  ])},
+  {id:'k-ka',title:'カ-row (カ キ ク ケ コ)',sub:'Katakana K-sound',tip:'カ aur キ apne Hiragana bhaiyon (か, き) se bahut milte hain!',mistake:'ク aur ケ mein farq: ケ mein left slant line ke saath horiz bar hota hai.',
+   chars:mkKana('katakana','k-ka',[
+    ['カ','ka','Saaf "ka"','Hindi क',2,'1:Horiz+hook. 2:Slant curve.','Hiragana か bina dash ke!','カメラ','kamera','Camera','Travel word.','カメラで とります。','Kamera de torimasu.','Camera se photo leta hoon.','か'],
+    ['キ','ki','Saaf "ki"','Hindi कि',3,'1-2:Two horiz. 3:Slant vert.','Hiragana き ka top half — KEY!','キロ','kiro','Kilo','Unit word.','一キロ ください。','Ichi-kiro kudasai.','1 kilo dijiye.','き'],
+    ['ク','ku','Saaf "ku"','Hindi कु',2,'1:Short slant. 2:Horiz+curve.','Chhota sa "7" — KU!','クラス','kurasu','Class','Study word.','にほんごの クラスです。','Nihongo no kurasu desu.','Japanese ki class hai.','く'],
+    ['ケ','ke','Saaf "ke"','Hindi के',3,'1:Slant. 2:Horiz. 3:Center curve.','Teda "K" = KE!','ケーキ','keeki','Cake','Cafe word.','ケーキは おいしいです。','Keeki wa oishii desu.','Cake tasty hai.','け'],
+    ['コ','ko','Saaf "ko"','Hindi को',2,'1:Top+right. 2:Bottom horiz.','Box ka COrner = KO!','コーヒー','koohii','Coffee','Cafe word.','コーヒーを のみます。','Koohii wo nomimasu.','Coffee peeta hoon.','こ']
+  ])},
+  {id:'k-sa',title:'サ-row (サ シ ス セ ソ)',sub:'Katakana S-sound (シ aur ソ dhyan se!)',tip:'シ mein 2 dots ek ke neeche ek (vertical) aur lambi line neeche se upar jaati hai.',mistake:'シ (shi) aur ツ (tsu) ko mix mat karna!',
+   chars:mkKana('katakana','k-sa',[
+    ['サ','sa','Saaf "sa"','Hindi स',3,'1:Horiz. 2:Left vert. 3:Right curve.','Goal post = SA!','サッカー','sakkaa','Football','Sports word.','サッカーが すきです。','Sakkaa ga suki desu.','Football pasand hai.','さ'],
+    ['シ','shi','Soft "shi"','Hindi शि',3,'1-2:Left vertical dots. 3:Bottom-up curve.','SHe smiling (dots vertical)!','シャツ','shatsu','Shirt','Clothing word.','あおい シャツです。','Aoi shatsu desu.','Neeli shirt hai.','し'],
+    ['ス','su','Saaf "su"','Hindi सु',2,'1:Horiz+slant. 2:Right leg.','SUperman ud raha hai!','スポーツ','supootsu','Sports','Hobby word.','スポーツを します。','Supootsu wo shimasu.','Sports khelta hoon.','す'],
+    ['セ','se','Saaf "se"','Hindi से',2,'1:Horiz+hook. 2:L-shape.','Hiragana せ ka sharp roop!','セーター','seetaa','Sweater','Winter wear.','あかい セーターです。','Akai seetaa desu.','Laal sweater hai.','せ'],
+    ['ソ','so','Saaf "so"','Hindi सो',2,'1:Top-down tick. 2:Top-right down curve.','SEW needle (strokes upar se neeche)!','ソファー','sofaa','Sofa','Furniture.','ソファーに すわります。','Sofaa ni suwarimasu.','Sofa par baithta hoon.','そ']
+  ])},
+  {id:'k-ta',title:'タ-row (タ チ ツ テ ト)',sub:'Katakana T-sound (ツ vs シ!)',tip:'ツ mein 2 dots bagal-bagal (horizontal) aur strokes upar se neeche aate hain!',mistake:'シ = vertical dots; ツ = horizontal dots. Bas yeh yaad rakho!',
+   chars:mkKana('katakana','k-ta',[
+    ['タ','ta','Soft "ta"','Hindi त',3,'1:Slant. 2:Horiz+curve. 3:Mid dash.','ク + dash = TAble!','タクシー','takushii','Taxi','Transport.','タクシーに のります。','Takushii ni norimasu.','Taxi leta hoon.','た'],
+    ['チ','chi','Soft "chi"','Hindi चि',3,'1:Top slant. 2:Horiz. 3:Vert curve.','CHEerleader pose!','チーズ','chiizu','Cheese','Food word.','チーズが すきです。','Chiizu ga suki desu.','Cheese pasand hai.','ち'],
+    ['ツ','tsu','Crisp "tsu"','Hindi त्सु',3,'1-2:Side-by-side top ticks. 3:Top-down curve.','Do aankhein side-by-side = TSU!','ツアー','tsuaa','Tour','Travel.','にほん ツアーです。','Nihon tsuaa desu.','Japan tour hai.','つ'],
+    ['テ','te','Soft "te"','Hindi ते',3,'1:Top horiz. 2:Mid horiz. 3:Center curve.','TElephone pole "T"!','テスト','tesuto','Test / Exam','Study word.','あした テストです。','Ashita tesuto desu.','Kal test hai.','て'],
+    ['ト','to','Soft "to"','Hindi तो',2,'1:Vert. 2:Right slant tick.','TOtem pole!','トイレ','toire','Toilet/Washroom','Must-know word!','トイレは どこですか。','Toire wa doko desu ka.','Washroom kahan hai?','と']
+  ])},
+  {id:'k-na',title:'ナ-row (ナ ニ ヌ ネ ノ)',sub:'Katakana N-sound',tip:'ニ = number 2 (Japanese "ni") — free instant memory!',mistake:'ノ ek single slash hai, ソ mein extra tick hota hai.',
+   chars:mkKana('katakana','k-na',[
+    ['ナ','na','Saaf "na"','Hindi न',2,'1:Horiz. 2:Vert+left curve.','Cross bolta hai "NA"!','ナイフ','naifu','Knife','Kitchen word.','ナイフを つかいます。','Naifu wo tsukaimasu.','Knife use karta hoon.','な'],
+    ['ニ','ni','Saaf "ni"','Hindi नि',2,'1:Short horiz. 2:Long horiz.','Do lines = ni (2)!','ニュース','nyuusu','News','Media word.','ニュースを みます。','Nyuusu wo mimasu.','News dekhta hoon.','に'],
+    ['ヌ','nu','Saaf "nu"','Hindi नु',2,'1:Horiz+slant. 2:Crossing dash.','Chopstick mein NOOdle!','ヌードル','nuudoru','Noodles','Food word.','ヌードルを たべます。','Nuudoru wo tabemasu.','Noodles khata hoon.','ぬ'],
+    ['ネ','ne','Saaf "ne"','Hindi ने',4,'1:Top tick. 2:Horiz+slant. 3:Vert. 4:Right tick.','NEt ya NEst shape!','ネクタイ','nekutai','Necktie','Office wear.','あおい ネクタイです。','Aoi nekutai desu.','Neeli tie hai.','ね'],
+    ['ノ','no','Saaf "no"','Hindi नो',1,'1:Single diagonal curve.','NO-entry slash "/"!','ノート','nooto','Notebook','Study item.','ノートに かきます。','Nooto ni kakimasu.','Notebook mein likhta hoon.','の']
+  ])},
+  {id:'k-ha',title:'ハ-row (ハ ヒ フ ヘ ホ)',sub:'Katakana H-sound',tip:'ヘ Hiragana へ jaisa hi hai — bonus easy character!',mistake:'ホ symmetrical tree/cross hota hai, オ se alag hai.',
+   chars:mkKana('katakana','k-ha',[
+    ['ハ','ha','Saaf "ha"','Hindi ह',2,'1:Left slant. 2:Right slant.','HUt / HAt roof!','ハンバーガー','hanbaagaa','Burger','Fast food.','ハンバーガーを たべます。','Hanbaagaa wo tabemasu.','Burger khata hoon.','は'],
+    ['ヒ','hi','Saaf "hi"','Hindi हि',2,'1:Horiz tick. 2:L-shape.','High HEel shoe!','ヒント','hinto','Hint','Quiz word.','ヒントを ください。','Hinto wo kudasai.','Please hint dijiye.','ひ'],
+    ['フ','fu','Soft "fu/hu"','Halki phoonk',1,'1:Horiz+left curve.','FOot ya flag!','フルーツ','furuutsu','Fruits','Food word.','フルーツが すきです。','Furuutsu ga suki desu.','Fruits pasand hain.','ふ'],
+    ['ヘ','he','Saaf "he"','Hindi हे',1,'1:Mountain peak.','HEaven arrow (same as へ)!','ヘルメット','herumetto','Helmet','Safety gear.','ヘルメットを かぶります。','Herumetto wo kaburimasu.','Helmet pehenta hoon.','へ'],
+    ['ホ','ho','Saaf "ho"','Hindi हो',4,'1:Horiz. 2:Vert+hook. 3:Left dot. 4:Right dot.','HOly cross/tree!','ホテル','hoteru','Hotel','Travel word.','ホテルは ちかいです。','Hoteru wa chikai desu.','Hotel paas hai.','ほ']
+  ])},
+  {id:'k-ma',title:'マ-row (マ ミ ム メ モ)',sub:'Katakana M-sound',tip:'ミ = 3 slant lines = 3 MIssiles!',mistake:'メ ek X-cross hota hai, ナ se confuse mat ho.',
+   chars:mkKana('katakana','k-ma',[
+    ['マ','ma','Saaf "ma"','Hindi म',2,'1:Horiz+slant. 2:Bottom dash.','MAsk ka angle!','マスク','masuku','Mask','Daily item.','マスクを します。','Masuku wo shimasu.','Mask pehenta hoon.','ま'],
+    ['ミ','mi','Saaf "mi"','Hindi मि',3,'1-3:Three slant dashes.','3 MIssiles = ミ!','ミルク','miruku','Milk','Drink word.','ミルクを のみます。','Miruku wo nomimasu.','Doodh peeta hoon.','み'],
+    ['ム','mu','Saaf "mu"','Hindi मु',2,'1:Slant+base horiz. 2:Right dash.','Cow triangle = MOO!','ムード','muudo','Mood','Daily word.','いい ムードです。','Ii muudo desu.','Achha mahol hai.','む'],
+    ['メ','me','Saaf "me"','Hindi मे',2,'1:Long slant. 2:Short cross dash.','MEtal sword X!','メニュー','menyuu','Menu','Restaurant.','メニューを ください。','Menyuu wo kudasai.','Menu dijiye.','め'],
+    ['モ','mo','Saaf "mo"','Hindi मो',3,'1-2:Two horiz. 3:Center L-curve.','Hiragana も ka straight roop!','モデル','moderu','Model','Common word.','あたらしい モデルです。','Atarashii moderu desu.','Naya model hai.','も']
+  ])},
+  {id:'k-ya',title:'ヤ-row (ヤ ユ ヨ)',sub:'Sirf 3 Katakana characters',tip:'ヨ ulta "E" = YOga mat!',mistake:'ユ ki bottom line dono side nikalti hai (コ se alag).',
+   chars:mkKana('katakana','k-ya',[
+    ['ヤ','ya','Saaf "ya"','Hindi य',2,'1:Horiz+hook. 2:Slant vert.','Hiragana や ka sharp version!','ヤクルト','yakuruto','Yakult','Drink brand.','ヤクルトを のみます。','Yakuruto wo nomimasu.','Yakult peeta hoon.','や'],
+    ['ユ','yu','Saaf "yu"','Hindi यु',2,'1:Top+right. 2:Long base.','U-turn sign = YU!','ユニフォーム','yunifoomu','Uniform','School/sport.','あたらしい ユニフォームです。','Atarashii yunifoomu desu.','Nayi uniform hai.','ゆ'],
+    ['ヨ','yo','Saaf "yo"','Hindi यो',3,'1:Top+right. 2:Mid horiz. 3:Bottom horiz.','Ulta "E" = YOga!','ヨガ','yoga','Yoga','India ka gift!','まいあさ ヨガを します。','Maiasa yoga wo shimasu.','Subah yoga karta hoon.','よ']
+  ])},
+  {id:'k-ra',title:'ラ-row (ラ リ ル レ ロ)',sub:'Katakana R/L-sound',tip:'ロ ek perfect square box = RObot face!',mistake:'ラ mein フ ke upar ek extra horizontal line hoti hai.',
+   chars:mkKana('katakana','k-ra',[
+    ['ラ','ra','Soft "ra/la"','Halka र/ल',2,'1:Top horiz. 2:Horiz+curve.','RAmen bowl + lid!','ラーメン','raamen','Ramen','Iconic noodles.','ラーメンが だいすきです。','Raamen ga daisuki desu.','Ramen bahut pasand hai.','ら'],
+    ['リ','ri','Soft "ri/li"','Halka रि/लि',2,'1:Left vert. 2:Right long curve.','Same as Hiragana り!','リスト','risuto','List','Daily word.','リストを つくります。','Risuto wo tsukurimasu.','List banata hoon.','り'],
+    ['ル','ru','Soft "ru/lu"','Halka रु/लु',2,'1:Left curve. 2:Right sharp kick.','Ped ki ROots!','ルール','ruuru','Rule','Class/game.','ルールを まもります。','Ruuru wo mamorimasu.','Rules follow karta hoon.','る'],
+    ['レ','re','Soft "re/le"','Halka रे/ले',1,'1:Down + sharp up tick.','Checkmark ✓ = REady!','レストラン','resutoran','Restaurant','Dining word.','レストランで たべます。','Resutoran de tabemasu.','Restaurant mein khata hoon.','れ'],
+    ['ロ','ro','Soft "ro/lo"','Halka रो/लो',3,'1:Left vert. 2:Top+right. 3:Bottom.','RObot ka square chehra!','ロボット','robotto','Robot','Tech word.','すごい ロボットです。','Sugoi robotto desu.','Kamaal ka robot hai.','ろ']
+  ])},
+  {id:'k-wa',title:'ワ-row (ワ ヲ)',sub:'Katakana wa aur rare ヲ',tip:'ウ mein upar dash hoti hai, ワ mein nahi!',mistake:'ヲ rare hai par complete 46 Katakana ka hissa hai.',
+   chars:mkKana('katakana','k-wa',[
+    ['ワ','wa','Soft "wa"','Hindi व',2,'1:Left tick. 2:Horiz+curve.','WAter/Wine glass!','ワイン','wain','Wine','Drink word.','あかい ワインです。','Akai wain desu.','Red wine hai.','わ'],
+    ['ヲ','wo/o','Soft "o"','Almost ओ',3,'1:Top+curve. 2:Mid horiz.','Rare Katakana particle ヲ!','ヲタク','wotaku','Otaku (old)','Anime fan.','アニメが すきです。','Anime ga suki desu.','Anime pasand hai.','を']
+  ])},
+  {id:'k-n',title:'Special Character ン (n)',sub:'46th Katakana — ソ vs ン!',tip:'ン mein stroke NEECHE SE UPAR jaata hai (jaise シ)!',mistake:'ソ (upar se neeche) aur ン (neeche se upar) ka farq yaad rakho.',
+   chars:mkKana('katakana','k-n',[
+    ['ン','n','Nasal "n/m"','Hindi ं / न',2,'1:Left horiz-ish tick. 2:Bottom-up curve.','Winking smile = "Nnn!"','パン','pan','Bread (Pav)','Daily food!','あさ パンを たべます。','Asa pan wo tabemasu.','Subah bread khata hoon.','ん']
+  ])}
+];
+
+const LESSONS = {
+  units: [
+    {
+      id:'unit-0', num:'UNIT 0', title:'Japanese Foundation (Zero Se)', type:'foundation', prereq:null,
+      desc:'Japanese kya hai, 3 writing systems, pronunciation, Hindi jaisa sentence order aur Indian student study plan.',
+      chapters:[
+        {id:'u0-1',title:'1. What is Japanese (Nihongo)?',obj:'Japanese ka overview aur Hindi se connection',intro:'Dekho, Indian students ke liye Japanese seekhna English speakers se bhi aasaan hai kyunki Hindi aur Japanese dono mein verb sentence ke END mein aata hai!',concept:'Japanese ko "にほんご (Nihongo)" kehte hain. Example: "Main paani peeta hoon" = "Watashi wa mizu wo nomimasu" (bilkul same word order!).',ex:[['にほんご','Nihongo','Japanese bhasha'],['こんにちは','Konnichiwa','Namaste / Hello']],tip:'Roz 15-20 minute regular practice kaafi hai.',mistake:'Sirf Romaji par mat ruko — Hiragana se start karo.',q:{t:'Japanese bhasha ko Japanese mein kya bolte hain?',o:['Nihongo (にほんご)','Eigo','Kanji','Romaji'],a:0,e:'Sahi jawab! 🎉 Nihon (Japan) + go (language) = Nihongo.'}},
+        {id:'u0-2',title:'2. The Three Writing Systems',obj:'Hiragana, Katakana aur Kanji ka farq',intro:'Japanese mein 3 scripts saath kaam karti hain — teeno ka alag aur clear kaam hai!',concept:'1) Hiragana (ひらがな): Curves, native words & grammar.\n2) Katakana (カタカナ): Sharp lines, foreign words (India, Coffee).\n3) Kanji (漢字): Meaning symbols (山 = pahad).',ex:[['わたしは インドの がくせいです。','Watashi wa Indo no gakusei desu.','Main India ka student hoon.'],['日本の ラーメン','Nihon no raamen','Japan ka ramen (3 scripts saath!)']],tip:'Hiragana aur Katakana ke sounds 100% same hain (46 + 46).',mistake:'3 scripts matlab 3 alag bhashayein nahi hoti!',q:{t:'"India", "Coffee", "Camera" jaise foreign words kis script mein likhte hain?',o:['Hiragana','Katakana','Kanji','Sirf English'],a:1,e:'Bilkul sahi! 🎉 Foreign words aur non-Japanese names Katakana mein likhte hain.'}},
+        {id:'u0-3',title:'3. What is Hiragana (ひらがな)?',obj:'Hiragana kyun sabse pehle seekhte hain',intro:'Hiragana Japanese ki neev hai — Japan ke bachche bhi sabse pehle yahi seekhte hain.',concept:'Isme 46 basic syllable characters hote hain. Har grammar particle (は, の, を) hamesha Hiragana mein likha jaata hai.',ex:[['ありがとう','Arigatou','Thank you'],['おはよう','Ohayou','Good morning']],tip:'Roz 5 characters (1 row) seekho — 10 din mein poora Hiragana done!',mistake:'Sirf dekhne ki jagah Writing Pad par likh kar practice karo.',q:{t:'Basic Hiragana mein kitne characters hote hain?',o:['26','46','80','12'],a:1,e:'Shabaash! 🎉 46 basic characters.'}},
+        {id:'u0-4',title:'4. What is Katakana (カタカナ)?',obj:'Katakana aur loanwords samajhna',intro:'Aapka apna Indian naam aur Japan ke cafe menus sab Katakana mein likhe hote hain!',concept:'Wahi 46 sounds sharp shapes mein. Long vowel ke liye dash (ー) lagti hai, jaise カレー (Karee = Curry).',ex:[['インド','Indo','India'],['カレー','Karee','Curry']],tip:'Katakana aate hi Japan ke signboards aur menus padhna aa jayega.',mistake:'Katakana skip mat karo — N5 mein compulsory hai.',q:{t:'Katakana mein "ー" (jaise カレー) kya karta hai?',o:['Word khatam karta hai','Vowel ko lamba karta hai','Question banata hai','Silent hota hai'],a:1,e:'Sahi pakda! 🎉 "ー" pichhle vowel ko double length bana deta hai.'}},
+        {id:'u0-5',title:'5. What is Kanji (漢字)?',obj:'Kanji ka darr khatam karna',intro:'Bahut si basic Kanji purani drawings (pictographs) se bani hain!',concept:'Jaise 山 (pahad ki 3 chotiyan), 川 (nadi ki 3 dharayein), 人 (chalta insaan). JLPT N5 ke liye ~80-100 basic Kanji kaafi hain.',ex:[['山 (やま)','Yama','Pahad'],['人 (ひと)','Hito','Insaan']],tip:'Kanji hamesha Hiragana + Katakana ke baad start karo.',mistake:'Pehle hafte mein 500 Kanji mat rato.',q:{t:'Kanji "山" ka matlab kya hai?',o:['Paani','Pahad (Mountain)','Kitaab','Insaan'],a:1,e:'Awesome! 🎉 山 = yama (pahad).'}},
+        {id:'u0-6',title:'6. How Japanese Pronunciation Works',obj:'5 pure vowels & mora rhythm',intro:'Hindi jaanne walon ka Japanese accent naturally bahut clean hota hai!',concept:'1) 5 Pure Vowels: a, i, u, e, o.\n2) Equal beat (Mora): Har character ko barabar time.\n3) Soft consonants: T = त, D = द, R = soft र/ल.',ex:[['さくら','sa-ku-ra','Cherry blossom (3 equal beats)'],['ありがとう','a-ri-ga-too','Thank you (ou = lamba oo)']],tip:'Har card par 🔊 button dabakar zor se repeat karo!',mistake:'English stress mat daalo — smooth equal rhythm rakho.',q:{t:'Japanese "た (ta)" Hindi ke kis akshar jaisa hai?',o:['ट (hard T)','त (soft T)','ठ','थ'],a:1,e:'Bilkul sahi! 🎉 Soft dental "त".'}},
+        {id:'u0-7',title:'7. How Japanese Sentences Work',obj:'SOV order & particles ka magic',intro:'Hindi = "Main seb khata hoon". Japanese = "Watashi wa ringo wo tabemasu"!',concept:'Dono SOV (Subject + Object + Verb) hain aur Hindi ke "ne/ko/mein" ki tarah Japanese particles (は, を, に, で) word ke BAAD lagte hain.',ex:[['わたしは みずを のみます。','Watashi wa mizu wo nomimasu.','Main paani peeta hoon.'],['がっこうへ いきます。','Gakkou e ikimasu.','School jaata hoon.']],tip:'Japanese ko Hindi order mein socho — 2x fast samajh aayega!',mistake:'Verb ko beech mein mat rakho — hamesha end mein!',q:{t:'Japanese sentence mein Verb kahan aata hai?',o:['Shuru mein','Beech mein','Aakhir (end) mein','Kahin bhi'],a:2,e:'Ekdam correct! 🎉 Hamesha sentence ke end mein.'}},
+        {id:'u0-8',title:'8. Study Effectively as an Indian Student',obj:'20-minute daily formula',intro:'Random YouTube videos chhodo — roz sirf 20 minute ka smart routine follow karo!',concept:'• 5 min: Cards tab mein purane flashcards revise karo.\n• 10 min: Aaj ka 1 chapter seekho + likho.\n• 5 min: Chapter quiz (80%+ score karke mastery lo!).',ex:[['がんばって！','Ganbatte!','All the best / Keep going!'],['まいにち','Mainichi','Rozana (Every day)']],tip:'Profile mein apna daily goal (5/10/20) set karo aur streak zinda rakho!',mistake:'Galtiyon se mat daro — roz aana perfection se zyada important hai.',q:{t:'"All the best / Mehnat karte raho!" ko Japanese mein kya bolte hain?',o:['Sayounara','Ganbatte! (がんばって)','Sumimasen','Oyasumi'],a:1,e:'Sahi jawab! 🎉 Ganbatte! Ab Unit 1 shuru karte hain!'}}
+      ]
+    },
+    {id:'unit-1',num:'UNIT 1',title:'Complete Hiragana (All 46)',type:'kana',script:'hiragana',prereq:'unit-0',desc:'11 rows mein saare 46 basic Hiragana: flip cards, audio, stroke guides, mnemonics aur quizzes.',rows:H_ROWS},
+    {id:'unit-2',num:'UNIT 2',title:'Complete Katakana (All 46)',type:'kana',script:'katakana',prereq:'unit-1',desc:'11 rows mein saare 46 Katakana, loanwords, Indian names aur Hiragana vs Katakana drills.',rows:K_ROWS},
+    {
+      id:'unit-3',num:'UNIT 3',title:'Extended Kana & Pronunciation',type:'extended',prereq:'unit-2',
+      desc:'Dakuten (゛), Handakuten (゜), Youon (きゃ/しゃ/ちゃ), small っ, long vowels, ん aur confused twins.',
+      chapters:[
+        {id:'u3-1',title:'1. Dakuten (゛) — Voiced Sounds',intro:'2 chhoti dots (゛) lagane se K→G, S→Z, T→D, H→B ban jaata hai!',rule:'か→が (ga), さ→ざ (za), た→だ (da), は→ば (ba). Katakana par bhi same rule!',
+         groups:[['が-row','が(ga) ぎ(gi) ぐ(gu) げ(ge) ご(go)','がっこう (gakkou = school)'],['ざ-row','ざ(za) じ(ji) ず(zu) ぜ(ze) ぞ(zo)','じかん (jikan = time)'],['だ-row','だ(da) ぢ(ji) づ(zu) で(de) ど(do)','だいすき (daisuki = love it)'],['ば-row','ば(ba) び(bi) ぶ(bu) べ(be) ぼ(bo)','ばんごはん (bangohan = dinner)']],
+         tip:'じ aur ぢ dono "ji" hain, par 99% words mein じ use hota hai.',mistake:'が ko "ka" mat padho — dots dhyan se dekho!',quiz:[['が','ga'],['じ','ji'],['で','de'],['ば','ba'],['ご','go']]},
+        {id:'u3-2',title:'2. Handakuten (゜) — P-Sounds',intro:'は-row par chhota gol circle (゜) lagane se H ban jaata hai P!',rule:'は→ぱ (pa), ひ→ぴ (pi), ふ→ぷ (pu), へ→ぺ (pe), ほ→ぽ (po). Sirf H-row par lagta hai!',
+         groups:[['ぱ-row','ぱ(pa) ぴ(pi) ぷ(pu) ぺ(pe) ぽ(po)','えんぴつ (enpitsu = pencil)'],['パ-row','パ(pa) ピ(pi) プ(pu) ペ(pe) ポ(po)','パソコン (pasokon = PC)']],
+         tip:'Circle (゜) = Pop / Pani-puri = P sound!',mistake:'Circle sirf は-row / ハ-row par lagta hai.',quiz:[['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ペ','pe'],['ぽ','po']]},
+        {id:'u3-3',title:'3. Youon (拗音) — きゃ・しゃ・ちゃ',intro:'i-sound character + chhota ゃ/ゅ/ょ milkar EK smooth sound banta hai!',rule:'き + ゃ = きゃ (kya — Hindi "क्या" jaisa). きや (2 beats) ≠ きゃ (1 beat)!',
+         groups:[['K/S/Ch','きゃ(kya) きゅ(kyu) きょ(kyo) | しゃ(sha) しゅ(shu) しょ(sho) | ちゃ(cha) ちゅ(chu) ちょ(cho)','きょう (kyou = today)'],['Other','にゃ(nya) ひゃ(hya) みゃ(mya) りゃ(rya) | ぎゃ(gya) じゃ(ja) びゃ(bya) ぴゃ(pya)','じゅう (juu = 10)']],
+         tip:'Chhote ゃ/ゅ/ょ ka size notice karo — jaise きょう (aaj).',mistake:'きゃ ko alag "ki-ya" mat bolo — mila kar "kya" bolo!',quiz:[['きゃ','kya'],['しゃ','sha'],['ちょ','cho'],['じゅ','ju'],['りょ','ryo']]},
+        {id:'u3-4',title:'4. Small っ & Long Vowels',intro:'Chhota pause (っ) ya lamba vowel poora meaning badal deta hai (jaise Hindi "pata" vs "patta")!',rule:'• Small っ/ッ: Agle consonant ko double karta hai (きって = kitte = stamp).\n• Long vowels: ああ, いい, うう, えい(ee), おう(oo), Katakana ー.',
+         groups:[['Small っ','きって (kitte=stamp) | がっこう (gakkou=school) | ちょっと (chotto=a little) | カップ (kappu=cup)','がっこう (school)'],['Long Vowels','おばさん (aunty) vs おばあさん (dadi) | おじさん (uncle) vs おじいさん (dada)','せんせい (sen-see = teacher)']],
+         tip:'おばさん (aunty) ko おばあさん (dadi) mat bol dena — vowel length important hai!',mistake:'せんせい ko "sen-say-i" nahi, lamba "sen-see" bolo.',quiz:[['きって','kitte'],['がっこう','gakkou'],['おばあさん','obaasan'],['コーヒー','koohii'],['ちょっと','chotto']]},
+        {id:'u3-5',title:'5. ん Rules & Confused Twins',intro:'ん (n) aur tricky twin characters ko hamesha ke liye clear karo!',rule:'• p/b/m se pehle ん "m" jaisa sunai deta hai (しんぶん = shimbun).\n• シ & ン = neeche se upar strokes; ツ & ソ = upar se neeche strokes!',
+         groups:[['ん words','しんぶん (shimbun=newspaper) | にほん (nihon) | かんじ (kanji) | てんぷら (tempura)','こんにちは (kon-nichiwa)'],['Twins','シ(shi) vs ツ(tsu) | ソ(so) vs ン(n) | る(ru) vs ろ(ro) | ぬ(nu) vs め(me)','シャツ (shatsu = shirt)']],
+         tip:'シ/ン = ascending (upar ki taraf), ツ/ソ = descending (neeche ki taraf).',mistake:'こんにちは mein double "n" sound (kon-nichiwa) hoti hai.',quiz:[['シ','shi'],['ツ','tsu'],['ソ','so'],['ン','n'],['る','ru']]}
+      ]
+    },
+    {id:'unit-4',num:'UNIT 4',title:'Vocabulary Building (36 Core N5 Words)',type:'vocab',prereq:'unit-1',desc:'10 categories mein searchable vocabulary cards: pronunciation, usage, sentences aur audio.'},
+    {id:'unit-5',num:'UNIT 5',title:'Japanese Grammar from Zero (22 Chapters)',type:'grammar',prereq:'unit-1',desc:'SOV, です, saare particles (は, の, も, か, を, に, で, へ, と), verbs, tense, adjectives, counters aur て-form.'},
+    {id:'unit-6',num:'UNIT 6',title:'Listening & Speaking Practice Studio',type:'listening',prereq:'unit-1',desc:'Slow/normal audio drills, character/word/sentence listening, shadowing aur optional mic practice.'},
+    {id:'unit-7',num:'UNIT 7',title:'Reading & Writing Practice Lab',type:'reading',prereq:'unit-1',desc:'Progressive Japanese passages (toggles ke saath) + Touch/Mouse Writing Canvas!'},
+    {id:'unit-8',num:'UNIT 8',title:'Basic N5 Kanji (15 Essential Kanji)',type:'kanji',prereq:'unit-2',desc:'On/Kun readings, stroke guides, Hinglish stories, vocab examples aur Kanji quiz.'},
+    {id:'unit-9',num:'UNIT 9',title:'Real-Life Japanese Dialogues (10 Situations)',type:'dialogues',prereq:'unit-5',desc:'Intro, cafe, shopping, directions, train, family, hobbies, daily routine aur konbini conversations.'},
+    {id:'unit-10',num:'UNIT 10',title:'JLPT N5 Preparation & Mock Tests',type:'n5prep',prereq:'unit-5',desc:'Topic-wise N5 revision, timed mixed mock exam, mistake review aur readiness report (N4/N3 extensible).'}
+  ],
+
+  vocabulary: [
+    ['v1','おはようございます','Ohayou gozaimasu','Good morning (Polite)','o-ha-yoo go-za-i-ma-su','Greetings','Beginner','Subah teachers/seniors ko polite greeting. Doston se sirf "Ohayou".','せんせい、おはようございます。','Sensei, ohayou gozaimasu.','Good morning, Teacher ji.'],
+    ['v2','こんにちは','Konnichiwa','Namaste / Hello (Din mein)','kon-ni-chi-wa','Greetings','Beginner','Din/dopahar mein milne par. Aakhir ka は "wa" padhte hain.','たなかさん、こんにちは。','Tanaka-san, konnichiwa.','Namaste Tanaka ji.'],
+    ['v3','こんばんは','Konbanwa','Good evening','kom-ban-wa','Greetings','Beginner','Shaam ke baad milne par bolte hain.','みなさん、こんばんは。','Minasan, konbanwa.','Good evening sabhi ko.'],
+    ['v4','ありがとうございます','Arigatou gozaimasu','Bahut dhanyavaad (Polite)','a-ri-ga-too go-za-i-ma-su','Greetings','Beginner','Respect se thank you bolne ke liye. Casual: "Arigatou".','ありがとうございます！','Arigatou gozaimasu!','Bahut dhanyavaad!'],
+    ['v5','すみません','Sumimasen','Excuse me / Sorry / Thanks','su-mi-ma-sen','Greetings','Beginner','Japan ka magic word — bulane, sorry aur chhoti help teeno mein useful!','すみません、えきは どこですか。','Sumimasen, eki wa doko desu ka.','Excuse me, station kahan hai?'],
+    ['v6','はじめまして','Hajimemashite','Pehli baar milkar khushi hui','ha-ji-me-ma-shi-te','Introductions','Beginner','Pehli mulaqat mein self-intro start karne ka word.','はじめまして、ラーフルです。','Hajimemashite, Raahuru desu.','Nice to meet you, main Rahul hoon.'],
+    ['v7','わたし','Watashi','Main (I / Me)','wa-ta-shi','Introductions','Beginner','Polite neutral "Main" — ladke aur ladkiyan dono bolte hain.','わたしは インドじんです。','Watashi wa Indo-jin desu.','Main Indian hoon.'],
+    ['v8','なまえ','Namae','Naam (Name)','na-ma-e','Introductions','Beginner','Naam poochhne/batane ke liye. Polite: おなまえ (onamae).','おなまえは なんですか。','Onamae wa nan desu ka.','Aapka naam kya hai?'],
+    ['v9','よろしくおねがいします','Yoroshiku onegaishimasu','Aapka saath bana rahe','yo-ro-shi-ku o-ne-ga-i-shi-ma-su','Introductions','N5 Core','Intro ke end mein ya kisi se help ki ummeed par bolte hain.','どうぞ よろしくおねがいします。','Douzo yoroshiku onegaishimasu.','Aapse milkar khushi hui, kripa banaye rakhein.'],
+    ['v10','いち・に・さん','Ichi, Ni, San','1, 2, 3','i-chi, ni, san','Numbers','Beginner','Basic ginti 1, 2, 3.','いち、に、さん！','Ichi, ni, san!','Ek, do, teen!'],
+    ['v11','よん・ご・ろく','Yon, Go, Roku','4, 5, 6','yon, go, ro-ku','Numbers','Beginner','4 ke liye "shi" ki jagah "yon" zyada use hota hai.','りんごが よんこ あります。','Ringo ga yon-ko arimasu.','Wahan 4 seb hain.'],
+    ['v12','なな・はち・きゅう・じゅう','Nana, Hachi, Kyuu, Juu','7, 8, 9, 10','na-na, ha-chi, kyuu, juu','Numbers','Beginner','11 = juu-ichi, 20 = ni-juu. Bahut logical system!','いま じゅうじです。','Ima juu-ji desu.','Abhi 10 baje hain.'],
+    ['v13','かぞく','Kazoku','Parivaar (Family)','ka-zo-ku','Family','Beginner','Apni family ke liye "kazoku", doosron ki family ke liye "gokazoku".','かぞくは よにんです。','Kazoku wa yonin desu.','Parivaar mein 4 log hain.'],
+    ['v14','ちち / おとうさん','Chichi / Otousan','Pitaji (Apne / Doosre ke)','chi-chi / o-too-san','Family','N5 Core','Bahar apne papa ke liye "chichi", bulate/doosre ke liye "otousan".','ちちは かいしゃいんです。','Chichi wa kaishain desu.','Mere papa company employee hain.'],
+    ['v15','はは / おかあさん','Haha / Okaasan','Mataji (Apni / Doosre ki)','ha-ha / o-kaa-san','Family','N5 Core','Apni maa ke baare mein "haha", bulate waqt "okaasan".','ははの りょうりは おいしいです。','Haha no ryouri wa oishii desu.','Meri maa ka khana tasty hai.'],
+    ['v16','ともだち','Tomodachi','Dost (Friend/s)','to-mo-da-chi','Family','Beginner','Singular aur plural dono ke liye same word!','ともだちと えいがを みます。','Tomodachi to eiga wo mimasu.','Dost ke saath movie dekhta hoon.'],
+    ['v17','みず','Mizu','Paani (Cold/Normal water)','mi-zu','Food and drinks','Beginner','Peene ke paani ke liye. Garam paani = おゆ (oyu).','みずを ください。','Mizu wo kudasai.','Please paani dijiye.'],
+    ['v18','ごはん','Gohan','Rice / Khana (Meal)','go-han','Food and drinks','Beginner','Asagohan (nashta), hirugohan (lunch), bangohan (dinner).','あさごはんを たべました。','Asagohan wo tabemashita.','Maine nashta kiya.'],
+    ['v19','おちゃ','Ocha','Green Tea (Chai)','o-cha','Food and drinks','Beginner','Japanese tea ke liye polite word.','あつい おちゃを のみます。','Atsui ocha wo nomimasu.','Garam chai peeta hoon.'],
+    ['v20','おいしい','Oishii','Swadisht (Tasty)','o-i-shii','Food and drinks','Beginner','Khana achha lagne par zaroor bolo!','この カレーは おいしいです！','Kono karee wa oishii desu!','Yeh curry tasty hai!'],
+    ['v21','ほん','Hon','Kitaab (Book)','hon','Common objects','Beginner','Padhne ki koi bhi book.','まいにち ほんを よみます。','Mainichi hon wo yomimasu.','Roz kitaab padhta hoon.'],
+    ['v22','かばん','Kaban','Bag / Basta','ka-ban','Common objects','Beginner','School, office ya travel bag.','それは わたしの かばんです。','Sore wa watashi no kaban desu.','Woh mera bag hai.'],
+    ['v23','でんわ','Denwa','Telephone / Phone','den-wa','Common objects','N5 Core','Call karne ko "でんわを かけます" bolte hain.','ははに でんわを かけます。','Haha ni denwa wo kakemasu.','Maa ko phone karta hoon.'],
+    ['v24','とけい','Tokei','Ghadi (Watch/Clock)','to-kee','Common objects','N5 Core','Wristwatch aur wall clock dono ke liye.','あたらしい とけいです。','Atarashii tokei desu.','Yeh nayi ghadi hai.'],
+    ['v25','きょう','Kyou','Aaj (Today)','kyoo','Time and dates','Beginner','Iske saath time particle に nahi lagta!','きょうは いい てんきです。','Kyou wa ii tenki desu.','Aaj mausam achha hai.'],
+    ['v26','あした','Ashita','Kal (Tomorrow)','a-shi-ta','Time and dates','Beginner','Aane wala kal (beeta kal = きのう kinou).','あした テストが あります。','Ashita tesuto ga arimasu.','Kal test hai.'],
+    ['v27','いま','Ima','Abhi (Now)','i-ma','Time and dates','Beginner','Current time poochhne ke liye.','いま なんじですか。','Ima nanji desu ka.','Abhi kitne baje hain?'],
+    ['v28','えき','Eki','Railway Station','e-ki','Places','Beginner','Japan mein train travel ke liye super common word.','えきまで あるきます。','Eki made arukimasu.','Station tak paidal chalta hoon.'],
+    ['v29','がっこう','Gakkou','School','gak-koo','Places','Beginner','Small っ + long おう ka great example!','がっこうへ いきます。','Gakkou e ikimasu.','School jaata hoon.'],
+    ['v30','うち / いえ','Uchi / Ie','Ghar (Home/House)','u-chi / i-e','Places','Beginner','Apna ghar/feeling = uchi; building = ie.','うちへ かえります。','Uchi e kaerimasu.','Ghar wapas jaata hoon.'],
+    ['v31','がくせい','Gakusei','Student (Vidyarthi)','ga-ku-see','People','Beginner','School/college student ke liye.','わたしは がくせいです。','Watashi wa gakusei desu.','Main student hoon.'],
+    ['v32','せんせい','Sensei','Teacher / Guruji','sen-see','People','Beginner','Teacher ke naam ke baad lagate hain (Yamada-sensei).','やまだせんせいは やさしいです。','Yamada-sensei wa yasashii desu.','Yamada teacher kind hain.'],
+    ['v33','ひと','Hito','Insaan (Person)','hi-to','People','Beginner','Kisi bhi vyakti ke liye.','あの ひとは だれですか。','Ano hito wa dare desu ka.','Woh vyakti kaun hain?'],
+    ['v34','たべます','Tabemasu','Khata hoon (Eat - polite)','ta-be-ma-su','Daily activities','Beginner','Present habit aur future dono ke liye polite verb.','パンを たべます。','Pan wo tabemasu.','Bread khata hoon.'],
+    ['v35','べんきょうします','Benkyou shimasu','Padhai karta hoon (Study)','ben-kyoo shi-ma-su','Daily activities','N5 Core','Noun + shimasu se bana useful N5 verb.','にほんごを べんきょうします。','Nihongo wo benkyou shimasu.','Japanese padhta hoon.'],
+    ['v36','いきます','Ikimasu','Jaata hoon / Jaunga (Go)','i-ki-ma-su','Daily activities','Beginner','Destination + へ/に + いきます.','にほんへ いきます。','Nihon e ikimasu.','Japan jaunga.']
+  ].map((v)=>({id:v[0],jp:v[1],rom:v[2],hi:v[3],pron:v[4],cat:v[5],diff:v[6],usage:v[7],sent:v[8],sRom:v[9],sHi:v[10]})),
+
+  grammar: [
+    [1,'Basic Sentence Structure (SOV)','Hindi aur Japanese dono mein verb END mein aata hai!','Dekho, "Main paani peeta hoon" (S-O-V) bilkul Japanese order hai: Watashi wa + mizu wo + nomimasu!','[Subject] は + [Object] を + [Verb]',[['わたしは','Main (topic)'],['みずを','Paani ko (object)'],['のみます','Peeta hoon (verb)']],
+     [['わたしは みずを のみます。','Watashi wa mizu wo nomimasu.','Main paani peeta hoon.'],['ラーフルさんは ほんを よみます。','Raahuru-san wa hon wo yomimasu.','Rahul kitaab padhta hai.']],
+     'Hindi word order mein socho — 2x easy lagega!','Verb ko beech mein mat rakho ("Watashi wa nomimasu mizu" galat hai).',
+     [{q:'Japanese sentence ka sahi order kya hai?',o:['Verb+Subject+Object','Subject+Object+Verb (Hindi jaisa)','Object+Verb+Subject','Random'],a:1,e:'Sahi! 🎉 Hindi aur Japanese dono SOV hain.'}]],
+    [2,'Simple Sentences with です (desu)','Kisi cheez ke baare mein "hai / hoon" politely bolne ke liye.','Hindi ke "hoon / hai" ka Japanese partner hai です (desu)!','[A] は [B] です。',[['わたしは','Main'],['がくせい','Student'],['です','Hoon / Hai']],
+     [['わたしは がくせいです。','Watashi wa gakusei desu.','Main student hoon.'],['これは ほんです。','Kore wa hon desu.','Yeh kitaab hai.']],
+     'Natural speech mein です "dess" (soft silent u) sunai deta hai.','Verb ke baad です mat lagao ("tabemasu desu" galat hai!).',
+     [{q:'"Yeh kitaab hai" ka sahi Japanese?',o:['これは ほんです。','です これは ほん。','これ ほん は です。','これは ほん。です'],a:0,e:'Sahi jawab! 🎉 これは ほんです。'}]],
+    [3,'Introducing Yourself (Jikoshoukai)','Pehli mulaqat mein apna parichay dene ke liye.','Sirf 3 lines mein smart Japanese introduction ready!','はじめまして。わたしは [Naam] です。よろしくおねがいします。',[['はじめまして','Nice to meet you'],['わたしは〜です','Main 〜 hoon'],['よろしくおねがいします','Please treat me well']],
+     [['はじめまして。わたしは アマンです。','Hajimemashite. Watashi wa Aman desu.','Nice to meet you. Main Aman hoon.'],['インドから きました。よろしくおねがいします。','Indo kara kimashita. Yoroshiku onegaishimasu.','Main India se aaya hoon.']],
+     'Doosron ke naam par "-san" lagao, apne par nahi!','Apne naam ke aage kabhi "-san" mat bolo ("Rahul-san desu" galat hai!).',
+     [{q:'Kya apne khud ke naam par "-san" lagate hain?',o:['Haan','Nahi, sirf doosron ke naam par','Sirf subah','Hamesha'],a:1,e:'Ekdam sahi! 🎉 Khud par -san nahi lagate.'}]],
+    [4,'Particle は (wa) — Topic Marker','Sentence ka main topic (kiske baare mein baat ho rahi hai) dikhane ke liye.','は ka matlab: "Jahan tak is cheez ki baat hai..." Likhna は, bolna "wa"!','[Topic] は + [Info]',[['きょう','Aaj'],['は (wa)','Topic marker'],['あついです','Garam hai']],
+     [['きょうは あついです。','Kyou wa atsui desu.','Aaj garmi hai.'],['にほんごは おもしろいです。','Nihongo wa omoshiroi desu.','Japanese interesting hai.']],
+     'Jab topic clear ho toh baar-baar "わたしは" drop kar sakte ho.','Particle は ko "ha" mat bolo aur わ mat likho!',
+     [{q:'"わたしは がくせいです" mein は kaise padhte hain?',o:['ha','wa','ba','pa'],a:1,e:'Correct! 🎉 Particle は = "wa".'}]],
+    [5,'Particle の (no) — "Ka / Ki / Ke"','Malikaana haq aur do nouns ko jodne ke liye.','Simple! の = Hindi ka "का / की / के"!','[Noun 1] の [Noun 2]',[['わたし','Main'],['の','Ka / Meri'],['ほん','Kitaab']],
+     [['わたしの ほんです。','Watashi no hon desu.','Meri kitaab hai.'],['インドの カレーです。','Indo no karee desu.','India ki curry hai.']],
+     'Owner pehle, cheez baad mein — bilkul Hindi jaisa!','Order ulta mat karo ("hon no watashi" galat hai).',
+     [{q:'"Mera naam" kaise bolenge?',o:['なまえの わたし','わたしの なまえ','わたしを なまえ','わたしは なまえ'],a:1,e:'Bilkul sahi! 🎉 わたしの なまえ.'}]],
+    [6,'Particle も (mo) — "Bhi" (Also)','Same quality share karne par "bhi" bolne ke liye.','は ki jagah も lagao aur matlab ban gaya "bhi"!','[Topic] も [Info] です。',[['わたし','Main'],['も','Bhi (replaces は)'],['がくせいです','Student hoon']],
+     [['わたしも がくせいです。','Watashi mo gakusei desu.','Main bhi student hoon.'],['これも おいしいです。','Kore mo oishii desu.','Yeh bhi tasty hai.']],
+     'も akele kaafi hai — は aur を ko replace kar deta hai.','"Watashi wa mo" mat bolo! は aur も saath nahi aate.',
+     [{q:'"Main bhi Indian hoon" ka sahi roop:',o:['わたしはも インドじんです。','わたしも インドじんです。','わたしの インドじんです。','わたしを インドじんです。'],a:1,e:'Sahi! 🎉 わたしも インドじんです。'}]],
+    [7,'Particle か (ka) — Questions','Kisi bhi sentence ko 1 second mein sawaal banane ke liye!','Kuch shift nahi karna — bas end mein か lagao!','[Sentence] + か。',[['がくせいです','Student hain'],['か','Question mark (Kya...?)']],
+     [['がくせいですか。','Gakusei desu ka.','Kya aap student hain?'],['これは いくらですか。','Kore wa ikura desu ka.','Yeh kitne ka hai?']],
+     'か khud spoken "?" hai, isliye end mein 。 lagta hai.','Strangers ko "Anata" ki jagah naam + "-san" bolo.',
+     [{q:'"これは ほんです" ko question kaise banayenge?',o:['か これは ほんです。','これは か ほんです。','これは ほんですか。','これは ほんか。'],a:2,e:'Superb! 🎉 End mein か lagao.'}]],
+    [8,'Particle を (o) — Object Marker','Action kis cheez par ho raha hai yeh dikhane ke liye.','Hindi ke "ko" jaisa — jis cheez ko khao/piyo/padho uske baad を!','[Object] を + [Verb]',[['りんご','Seb'],['を (o)','Object marker'],['たべます','Khata hoon']],
+     [['りんごを たべます。','Ringo wo tabemasu.','Main seb khata hoon.'],['にほんごを べんきょうします。','Nihongo wo benkyou shimasu.','Japanese padhta hoon.']],
+     'Type "wo" karo, bolo "o"!','Object ke liye kabhi お mat likhna — hamesha を!',
+     [{q:'Blank bharo ("Paani peeta hoon"): みず ___ のみます。',o:['は','の','を','か'],a:2,e:'Correct! 🎉 Direct object ke baad を lagta hai.'}]],
+    [9,'Particle に (ni) — Time & Destination','Exact time ("7 baje") ya destination ("Japan ko") batane ke liye.','Number wale time aur manzil ke saath に lagta hai!','[Time] に Verb  |  [Place] に いきます',[['しちじ','7 baje'],['に','Par/Ko'],['おきます','Uthta hoon']],
+     [['しちじに おきます。','Shichi-ji ni okimasu.','7 baje uthta hoon.'],['にほんに いきます。','Nihon ni ikimasu.','Japan jaata hoon.']],
+     'きょう (aaj), あした (kal), まいにち (roz) ke saath に NAHI lagta!','"Ashita ni ikimasu" galat hai — sirf "Ashita ikimasu" bolo.',
+     [{q:'Kis word ke baad に NAHI lagta?',o:['しちじ (7 baje)','げつようび (Monday)','きょう (Aaj)','じゅうじ (10 baje)'],a:2,e:'Shabaash! 🎉 きょう/あした/まいにち ke saath に nahi lagta.'}]],
+    [10,'Particle で (de) — Action Place & Tool','Kaam KAHAN ho raha hai ya KIS SE (bus/language) ho raha hai!','Action ki jagah ("mein") aur vehicle/tool ("se") = で!','[Place] で [Action]  |  [Means] で [Action]',[['レストラン','Restaurant'],['で','Mein (action place)'],['たべます','Khata hoon']],
+     [['レストランで たべます。','Resutoran de tabemasu.','Restaurant mein khata hoon.'],['でんしゃで いきます。','Densha de ikimasu.','Train se jaata hoon.']],
+     'Existence = に, Action = で!','Restaurant mein khana action hai, isliye に nahi で lagao!',
+     [{q:'"Bus se jaata hoon": バス ___ いきます。',o:['を','で','の','か'],a:1,e:'Sahi! 🎉 Transport ke liye で use hota hai.'}]],
+    [11,'Particle へ (e) — Direction','Jaane/aane/lautne ki direction ("ki taraf") batane ke liye.','Likhna へ hai, particle banne par padhna "e" hai!','[Place] へ + いきます / きます / かえります',[['うち','Ghar'],['へ (e)','Ki taraf'],['かえります','Laut-ta hoon']],
+     [['うちへ かえります。','Uchi e kaerimasu.','Ghar wapas jaata hoon.'],['とうきょうへ いきます。','Toukyou e ikimasu.','Tokyo jaunga.']],
+     'に aur へ dono travel mein chalte hain.','Particle へ ko "he" nahi, "e" bolo!',
+     [{q:'"うちへ かえります" mein へ ka pronunciation?',o:['he','e','be','pe'],a:1,e:'Bilkul sahi! 🎉 Direction particle へ = "e".'}]],
+    [12,'Particle と (to) — "Aur" & "Ke Saath"','Do nouns jodne ya kiske saath kaam kiya batane ke liye.','Noun + と + Noun ("aur") | Person + と + Verb ("ke saath")!','[A] と [B]  |  [Person] と [Verb]',[['ともだち','Dost'],['と','Ke saath'],['いきます','Jaata hoon']],
+     [['パンと おちゃを たべます。','Pan to ocha wo tabemasu.','Bread aur chai leta hoon.'],['ともだちと いきます。','Tomodachi to ikimasu.','Dost ke saath jaata hoon.']],
+     'と sirf nouns ko jodta hai!','Do poore sentences ke beech と mat lagao.',
+     [{q:'"Family ke saath": かぞく ___ いきます。',o:['を','と','の','か'],a:1,e:'Sahi! 🎉 "Ke saath" = と.'}]],
+    [13,'Basic Polite Verbs (ます-Form)','Roz ke actions politely bolne ke liye.','Polite verbs ます par khatam hote hain — gender/number se kabhi nahi badalte!','[Object] を + [Verb-ます]',[['たべます','Khata hoon'],['のみます','Peeta hoon'],['みます','Dekhta hoon']],
+     [['コーヒーを のみます。','Koohii wo nomimasu.','Coffee peeta hoon.'],['テレビを みます。','Terebi wo mimasu.','TV dekhta hoon.']],
+     'Same ます form habitual present aur future dono mein chalta hai!','Ladka ho ya ladki, hamesha same たべます!',
+     [{q:'Polite verbs kis ending par khatam hote hain?',o:['です','ます','から','まで'],a:1,e:'Correct! 🎉 Polite verbs end in ます.'}]],
+    [14,'Positive & Negative (ません / じゃありません)','Mana karne ("nahi karta / nahi hai") ke liye.','Verb: ます → ません | Noun: です → じゃありません!','Verb: 〜ません  |  Noun: 〜じゃありません',[['たべません','Nahi khata'],['がくせいじゃありません','Student nahi hoon']],
+     [['にくを たべません。','Niku wo tabemasen.','Main meat nahi khata (Veg!).'],['せんせいじゃありません。','Sensei ja arimasen.','Main teacher nahi hoon.']],
+     'Vegetarians ke liye "にくを たべません" Japan mein lifesaver hai!','"Tabemasu ja arimasen" galat hai!',
+     [{q:'"Coffee nahi peeta" ka sahi Japanese:',o:['コーヒーを のみます。','コーヒーを のみません。','コーヒーじゃありません。','コーヒーを のみです。'],a:1,e:'Sahi jawab! 🎉 のみます → のみません.'}]],
+    [15,'Present & Past Tense (ました / でした)','Beete hue kal (past) ki baatein batane ke liye.','ます→ました (kiya), ません→ませんでした (nahi kiya), です→でした (tha)!','たべました | たべませんでした | あめでした',[['きのう','Kal (Yesterday)'],['べんきょうしました','Padhai ki'],['あめでした','Baarish thi']],
+     [['きのう べんきょうしました。','Kinou benkyou shimashita.','Kal padhai ki.'],['きのうは あめでした。','Kinou wa ame deshita.','Kal baarish thi.']],
+     'Super clean endings — koi irregular tense headache nahi!','Past negative mein hamesha "ませんでした" bolo.',
+     [{q:'"Maine sushi khayi" ka past verb:',o:['たべます','たべません','たべました','たべでした'],a:2,e:'Shabaash! 🎉 たべました.'}]],
+    [16,'Basic Adjectives — Describing Things','Cheezon ko bada, chhota, naya ya tasty bolne ke liye.','Adjective seedha noun ke pehle ya sentence ke end mein です ke saath!','[Adj] + [Noun]  |  [Noun] は [Adj] です',[['おおきい','Bada'],['ちいさい','Chhota'],['あたらしい','Naya']],
+     [['あたらしい ほんです。','Atarashii hon desu.','Nayi kitaab hai.'],['この りんごは おいしいです。','Kono ringo wa oishii desu.','Yeh seb tasty hai.']],
+     'Roz aas-paas ki 3 cheezein describe karo!','Adjective aur noun ke beech の mat lagao ("oishii no ringo" galat!).',
+     [{q:'"Nayi kitaab" kaise bolenge?',o:['あたらしいの ほん','あたらしい ほん','ほん あたらしい','あたらしいは ほん'],a:1,e:'Correct! 🎉 あたらしい ほん.'}]],
+    [17,'い-Adjectives vs な-Adjectives','Dono adjective types ka N5 rule samajhna.','い-adj: い hata kar くないです (negative). な-adj: noun se pehle な lagta hai (しずかな まち)!','たかくないです (い)  |  しずかな まち / じゃありません (な)',[['たかい→たかくない','Mehnga nahi'],['しずか→しずかな','Shaant + noun'],['きれい','い par khatam par な-adj hai!']],
+     [['テストは むずかしくないです。','Tesuto wa muzukashikunai desu.','Test mushkil nahi hai.'],['きれいな はなです。','Kirei na hana desu.','Sundar phool hai.']],
+     'きれい (sundar) aur ゆうめい (famous) な-adjectives hain — N5 ka favourite question!','"Kirei hana" nahi, "Kirei NA hana" bolo!',
+     [{q:'"Sundar phool" ka sahi roop (きれい = な-adj):',o:['きれい はな','きれいな はな','きれいの はな','きれいくない はな'],a:1,e:'Bravo! 🎉 きれいな はな!'}]],
+    [18,'Numbers & Counters (〜つ, 〜人, 〜枚)','Cheezein aur log sahi counter se ginne ke liye.','Objects: ひとつ(1), ふたつ(2), みっつ(3). People: ひとり(1), ふたり(2), さんにん(3)!','[Noun] を [Number+Counter] ください。',[['ひとつ/ふたつ/みっつ','1/2/3 cheezein'],['ひとり/ふたり/さんにん','1/2/3 log'],['〜まい','Flat cheezein (tickets)']],
+     [['りんごを みっつ ください。','Ringo wo mittsu kudasai.','3 seb dijiye.'],['かぞくは よにんです。','Kazoku wa yonin desu.','Parivaar mein 4 log hain.']],
+     'Counter bhool jao toh 1-10 ke liye ひとつ/ふたつ/みっつ general counter kaam aata hai!','1 person = ひとり, 2 people = ふたり (ichinin/ninin mat bolo!).',
+     [{q:'Japanese mein "2 log" ko kya kehte hain?',o:['ににん','ふたり','ふたつ','にまい'],a:1,e:'Ekdam sahi! 🎉 ふたり (futari)!'}]],
+    [19,'Existence: あります vs います','"Wahan hai" bolne ke liye living vs non-living rule.','あります = Non-living (kitaab, station). います = Living (insaan, dog, cat)!','[Place] に [Thing/Person] が あります / います。',[['へやに','Kamre mein'],['ねこが','Billi (living)'],['います','Hai (living)']],
+     [['つくえの うえに ほんが あります。','Tsukue no ue ni hon ga arimasu.','Desk par kitaab hai.'],['へやに ねこが います。','Heya ni neko ga imasu.','Kamre mein billi hai.']],
+     'Existence mein jagah ke baad に aur cheez ke baad が lagta hai!','Pets aur logon ke liye kabhi あります mat bolo!',
+     [{q:'"Park mein dost hai": こうえんに ともだちが ___。',o:['あります','います','です','します'],a:1,e:'Sahi! 🎉 Living beings = います.'}]],
+    [20,'Basic て-Form Introduction','Actions jodne aur "-ing" banane ka magic form!','Group 2 verbs: る→て (たべる→たべて, みる→みて). Irregular: する→して, くる→きて.','[Verb-て] + います = "-ing" (kar raha hoon)',[['たべて','Khakar'],['みて','Dekhkar'],['べんきょうしています','Padh raha hoon']],
+     [['ごはんを たべて、がっこうへ いきます。','Gohan wo tabete, gakkou e ikimasu.','Khana khakar school jaata hoon.'],['いま べんきょうしています。','Ima benkyou shite imasu.','Abhi padh raha hoon.']],
+     'て-form + います = continuous action ("kar raha hoon")!','Pehle 5 daily て-forms (たべて, のんで, みて, して, いって) pakke karo.',
+     [{q:'"Padh raha hoon" ke liye べんきょうして ke baad kya lagta hai?',o:['です','います','あります','でした'],a:1,e:'Awesome! 🎉 て-form + います.'}]],
+    [21,'Polite Requests (〜てください)','Vinamrata se "Please yeh kijiye" bolne ke liye.','Bas Verb ke て-form ke baad ください (please) jod do!','[Verb て-form] + ください。',[['まって','Rukna (て)'],['ください','Please'],['ちょっと まってください','Please thoda rukiye']],
+     [['ちょっと まってください。','Chotto matte kudasai.','Please thoda rukiye.'],['ここに なまえを かいてください。','Koko ni namae wo kaite kudasai.','Please yahan naam likhiye.']],
+     'Cheez maangni ho: [Noun] を ください. Kaam kehna ho: [Verb-て] ください!','"Tabemasu kudasai" mat bolo — "Tabete kudasai"!',
+     [{q:'"Please thoda rukiye" Japanese mein:',o:['ちょっと みます。','ちょっと まってください。','ちょっと ください。','ちょっと いきます。'],a:1,e:'Sahi! 🎉 ちょっと まってください.'}]],
+    [22,'Everyday Questions (なに・だれ・どこ・いつ・いくら)','Kya, Kaun, Kahan, Kab, Kitne ka poochhne ke liye!','Question word ko answer ki jagah rakho aur end mein か lagao!','なに(Kya) | だれ(Kaun) | どこ(Kahan) | いつ(Kab) | いくら(Price)',[['なんですか','Kya hai?'],['どこですか','Kahan hai?'],['いくらですか','Kitne ka hai?']],
+     [['トイレは どこですか。','Toire wa doko desu ka.','Washroom kahan hai?'],['これは いくらですか。','Kore wa ikura desu ka.','Yeh kitne ka hai?']],
+     'どこ aur いくら Japan trip par sabse zyada kaam aate hain!','です se pehle "nani" nahi "なんですか (nan desu ka)" bolte hain.',
+     [{q:'Price poochhne ka word kaunsa hai?',o:['どこ','だれ','いくら','いつ'],a:2,e:'Bilkul sahi! 🎉 いくら (ikura) = kitne ka!'}]]
+  ].map((g)=>({id:`g${g[0]}`,num:g[0],title:g[1],why:g[2],intro:g[3],formula:g[4],bk:g[5],ex:g[6],tip:g[7],mistake:g[8],quiz:g[9]})),
+
+  reading: [
+    {id:'r1',lvl:'Level 1 — Simple Words',title:'Pehli Reading (Hiragana Words)',jp:'あめ。 いぬ。 うみ。 えき。 おちゃ。 さくら。 やま。 かわ。',rom:'Ame. Inu. Umi. Eki. Ocha. Sakura. Yama. Kawa.',hi:'Baarish. Dog. Samundar. Station. Chai. Sakura. Pahad. Nadi.',words:[['あめ','baarish'],['いぬ','dog'],['うみ','samundar'],['えき','station'],['おちゃ','chai'],['やま','pahad']],q:{t:'"えき" ka matlab kya hai?',o:['Pahad','Station','Samundar','Chai'],a:1,e:'Sahi! 🎉 えき = Railway Station.'}},
+    {id:'r2',lvl:'Level 2 — Katakana Menu',title:'Cafe Menu Padho!',jp:'メニュー： コーヒー、 ケーキ、 アイス、 オレンジジュース、 ハンバーガー。',rom:'Menyuu: Koohii, Keeki, Aisu, Orenji juusu, Hanbaagaa.',hi:'Menu: Coffee, Cake, Ice cream, Orange juice, Burger.',words:[['メニュー','Menu'],['コーヒー','Coffee'],['ケーキ','Cake'],['アイス','Ice cream'],['ハンバーガー','Burger']],q:{t:'Menu mein kya NAHI likha hai?',o:['Coffee','Cake','Pizza (ピザ)','Burger'],a:2,e:'Sahi! 🎉 Pizza nahi likha hai.'}},
+    {id:'r3',lvl:'Level 3 — Short Sentences',title:'Rahul Ka Parichay',jp:'はじめまして。 わたしは ラーフルです。 インドじんです。 だいがくの がくせいです。 にほんごが すきです。',rom:'Hajimemashite. Watashi wa Raahuru desu. Indo-jin desu. Daigaku no gakusei desu. Nihongo ga suki desu.',hi:'Nice to meet you. Main Rahul hoon. Main Indian hoon. College student hoon. Mujhe Japanese pasand hai.',words:[['インドじん','Indian'],['だいがく','College'],['がくせい','Student'],['すきです','Pasand hai']],q:{t:'Rahul kya karta hai?',o:['Doctor hai','College student hai','Teacher hai','Chef hai'],a:1,e:'Correct! 🎉 だいがくの がくせいです.'}},
+    {id:'r4',lvl:'Level 4 — Conversation',title:'Station Ki Raah',jp:'A: すみません。えきは どこですか。\nB: えきは あそこです。ちかいですよ。\nA: ありがとうございます！\nB: どういたしまして。',rom:'A: Sumimasen. Eki wa doko desu ka.\nB: Eki wa asoko desu. Chikai desu yo.\nA: Arigatou gozaimasu!\nB: Dou itashimashite.',hi:'A: Excuse me, station kahan hai?\nB: Station wahan hai. Paas hi hai!\nA: Thank you!\nB: You are welcome.',words:[['あそこ','Wahan'],['ちかい','Paas (near)'],['どういたしまして','You are welcome']],q:{t:'Station kaisa hai?',o:['Door hai','Band hai','Paas hai (ちかい)','Pata nahi'],a:2,e:'Bilkul sahi! 🎉 ちかいですよ = paas hai.'}},
+    {id:'r5',lvl:'Level 5 — Mini Paragraph',title:'Priya Ka Sunday',jp:'きょうは にちようびです。 プリヤさんは はちじに おきました。 パンと おちゃを たべました。 ごご、ともだちと でんしゃで こうえんへ いきました。 さくらは とても きれいでした。',rom:'Kyou wa nichiyoubi desu. Puriya-san wa hachi-ji ni okimashita. Pan to ocha wo tabemashita. Gogo, tomodachi to densha de kouen e ikimashita. Sakura wa totemo kirei deshita.',hi:'Aaj Sunday hai. Priya 8 baje uthi. Bread aur chai li. Dopahar baad dost ke saath train se park gayi. Sakura bahut sundar the.',words:[['にちようび','Sunday'],['おきました','Uthi'],['でんしゃ','Train'],['こうえん','Park']],q:{t:'Priya park kaise gayi?',o:['Bus se','Paidal','Train (でんしゃ) se','Taxi se'],a:2,e:'Shabaash! 🎉 でんしゃで = train se!'}}
+  ],
+
+  kanji: [
+    ['kj1','一','Ek (One)','イチ (ichi)','ひと-つ',1,'1:Ek horizontal line.','Ek ungli seedhi — 1!','一人(ひとり=1 insaan), 一月(Jan)','りんごを 一つ ください。','Ringo wo hitotsu kudasai.','Ek seb dijiye.'],
+    ['kj2','二','Do (Two)','ニ (ni)','ふた-つ',2,'1:Top short. 2:Bottom long.','Do lines = 2 (Katakana ニ jaisa)!','二人(ふたり=2 log), 二月(Feb)','二人で いきます。','Futari de ikimasu.','Hum dono jayenge.'],
+    ['kj3','三','Teen (Three)','サン (san)','みっ-つ',3,'1:Top. 2:Mid. 3:Bottom long.','Teen lines = 3!','三人(さんにん=3 log), 三時(3 baje)','三時に あいましょう。','San-ji ni aimashou.','3 baje milte hain.'],
+    ['kj4','日','Sooraj / Din','ニチ (nichi)','ひ / か',4,'1:Left. 2:Top+right. 3:Mid. 4:Bottom.','Sooraj ka box version!','日本(にほん=Japan), 毎日(roz)','日本へ いきたいです。','Nihon e ikitai desu.','Japan jaana chahta hoon.'],
+    ['kj5','月','Chaand / Mahina','ゲツ (getsu)','つき',4,'1:Left curve. 2:Top+right hook. 3-4:Two bars.','Half-moon shape!','月曜日(Monday), 一月(Jan)','月が きれいです。','Tsuki ga kirei desu.','Chaand sundar hai.'],
+    ['kj6','火','Aag (Fire)','カ (ka)','ひ',4,'1-2:Side dots. 3-4:Insaan legs.','Aag ki laptein aur chingari!','火曜日(Tuesday), 花火(Fireworks)','火曜日に クラスが あります。','Kayoubi ni kurasu ga arimasu.','Tuesday ko class hai.'],
+    ['kj7','水','Paani (Water)','スイ (sui)','みず',4,'1:Center hook. 2:Left. 3-4:Right splash.','Behti nadi aur chheentein!','水曜日(Wednesday), お水(paani)','水を のみます。','Mizu wo nomimasu.','Paani peeta hoon.'],
+    ['kj8','木','Ped (Tree)','モク (moku)','き',4,'1:Horiz. 2:Vert. 3:Left branch. 4:Right.','Seedha ped aur shaakhayein!','木曜日(Thursday), 大きい木','大きい 木が あります。','Ookii ki ga arimasu.','Bada ped hai.'],
+    ['kj9','人','Insaan (Person)','ジン / ニン','ひと',2,'1:Left leg. 2:Right leg.','Do pairon par chalta insaan!','インド人(Indian), 日本人(Japanese)','わたしは インド人です。','Watashi wa Indo-jin desu.','Main Indian hoon.'],
+    ['kj10','山','Pahad (Mountain)','サン (san)','やま',3,'1:Center peak. 2:Left+base. 3:Right.','Pahad ki 3 chotiyan!','富士山(Mt. Fuji), 火山(Volcano)','あれは 富士山です。','Are wa Fujisan desu.','Woh Mt. Fuji hai.'],
+    ['kj11','川','Nadi (River)','セン (sen)','かわ',3,'1:Left curve. 2:Mid. 3:Right long.','Nadi ki 3 dharayein!','川(かわ=nadi), 山川','きれいな 川です。','Kirei na kawa desu.','Sundar nadi hai.'],
+    ['kj12','口','Munh / Exit','コウ (kou)','くち',3,'1:Left. 2:Top+right. 3:Bottom.','Khula hua box munh!','入口(Entrance), 出口(Exit)','出口は あそこです。','Deguchi wa asoko desu.','Exit wahan hai.'],
+    ['kj13','大','Bada (Big)','ダイ / タイ','おお-きい',3,'1:Horiz. 2:Left leg. 3:Right leg.','Insaan haath faila kar bola "BADA"!','大学(College), 大好き(Love)','大きい かばんです。','Ookii kaban desu.','Bada bag hai.'],
+    ['kj14','学','Padhai (Study)','ガク (gaku)','まな-ぶ',8,'1-3:Top ticks. 4-5:Roof. 6-8:Child 子.','Chhat ke neeche padhta bachcha!','学生(Student), 学校(School)','日本語を 学びます。','Nihongo wo manabimasu.','Japanese seekhta hoon.'],
+    ['kj15','生','Jeevan / Student','セイ / ショウ','い-きる / う-まれる',5,'1:Slant. 2:Horiz. 3:Vert. 4:Mid. 5:Base.','Zameen se ugta naya paudha!','先生(Teacher), 学生(Student)','たなか先生は やさしいです。','Tanaka-sensei wa yasashii desu.','Tanaka teacher kind hain.']
+  ].map((k)=>({id:k[0],char:k[1],meaning:k[2],on:k[3],kun:k[4],strokes:k[5],guide:k[6],story:k[7],vocab:k[8],sent:k[9],sRom:k[10],sHi:k[11]})),
+
+  dialogues: [
+    {id:'d1',title:'1. Introducing Yourself',set:'Aarav aur Yuki pehli baar milte hain.',note:'Pehli mulaqat mein halka bow (ojigi) polite hota hai.',lines:[
+      ['Aarav','a','はじめまして。わたしは アーラブです。','Hajimemashite. Watashi wa Aarabu desu.','Nice to meet you. Main Aarav hoon.'],
+      ['Yuki','b','はじめまして、ゆきです。どちらから きましたか。','Hajimemashite, Yuki desu. Dochira kara kimashita ka.','Nice to meet you, main Yuki hoon. Aap kahan se hain?'],
+      ['Aarav','a','インドから きました。よろしくおねがいします！','Indo kara kimashita. Yoroshiku onegaishimasu!','India se aaya hoon. Aapse milkar khushi hui!']
+    ]},
+    {id:'d2',title:'2. Talking to a Friend',set:'Kenji Aarav ko cafe invite karta hai.',note:'"〜ませんか" polite invitation ("Chalein kya?") ke liye use hota hai.',lines:[
+      ['Kenji','a','アーラブさん、きょうは ひまですか。','Aarabu-san, kyou wa hima desu ka.','Aarav, kya tum aaj free ho?'],
+      ['Aarav','b','はい、ごごは ひまですよ。','Hai, gogo wa hima desu yo.','Haan, dopahar baad free hoon.'],
+      ['Kenji','a','いっしょに カフェへ いきませんか。','Issho ni kafe e ikimasen ka.','Saath mein cafe chalein kya?'],
+      ['Aarav','b','いいですね！いきましょう！','Ii desu ne! Ikimashou!','Badhiya! Chalo chalte hain!']
+    ]},
+    {id:'d3',title:'3. Ordering Food',set:'Restaurant mein veg curry order karna.',note:'Khane se pehle "Itadakimasu" aur baad mein "Gochisousama" bolte hain.',lines:[
+      ['Staff','a','いらっしゃいませ！ごちゅうもんは？','Irasshaimase! Gochuumon wa?','Welcome! Aapka order?'],
+      ['Priya','b','すみません、やさいカレーと みずを ください。','Sumimasen, yasai karee to mizu wo kudasai.','Excuse me, veg curry aur paani dijiye.'],
+      ['Staff','a','かしこまりました。しょうしょう おまちください。','Kashikomarimashita. Shoushou omachi kudasai.','Ji bilkul, thoda intezaar kijiye.']
+    ]},
+    {id:'d4',title:'4. Shopping',set:'Souvenir shop par price poochhna.',note:'Japan mein bargaining nahi hoti — fixed prices aur super polite service.',lines:[
+      ['Rohan','a','すみません、これは いくらですか。','Sumimasen, kore wa ikura desu ka.','Excuse me, yeh kitne ka hai?'],
+      ['Staff','b','それは せんえんです。','Sore wa sen-en desu.','Woh 1,000 Yen ka hai.'],
+      ['Rohan','a','じゃ、これを ひとつ ください。','Ja, kore wo hitotsu kudasai.','Toh yeh ek de dijiye.']
+    ]},
+    {id:'d5',title:'5. Asking for Directions',set:'Shibuya station ka raasta poochhna.',note:'Massugu (seedha), migi (right), hidari (left).',lines:[
+      ['Meera','a','すみません、しぶやえきは どこですか。','Sumimasen, Shibuya-eki wa doko desu ka.','Excuse me, Shibuya station kahan hai?'],
+      ['Local','b','まっすぐ いって、みぎに まがってください。','Massugu itte, migi ni magatte kudasai.','Seedha jaakar right mud jaaiye.'],
+      ['Meera','a','ありがとうございます！','Arigatou gozaimasu!','Bahut dhanyavaad!']
+    ]},
+    {id:'d6',title:'6. Travelling by Train',set:'Ticket aur platform number poochhna.',note:'Trains mein phones silent rakhte hain aur zor se baat nahi karte.',lines:[
+      ['Aarav','a','とうきょうまで いくらですか。','Toukyou made ikura desu ka.','Tokyo tak kitna kiraya hai?'],
+      ['Staff','b','にひゃくえんです。さんばんせんですよ。','Nihyaku-en desu. Sanban-sen desu yo.','200 Yen hai. Platform number 3 hai.']
+    ]},
+    {id:'d7',title:'7. Talking About Family',set:'Apne parivaar ke baare mein batana.',note:'Apne parents = chichi/haha; doosron ke = otousan/okaasan.',lines:[
+      ['Yuki','a','ごかぞくは なんにんですか。','Gokazoku wa nannin desu ka.','Aapki family mein kitne log hain?'],
+      ['Priya','b','よにんです。ちちと ははと いもうとが います。','Yonin desu. Chichi to haha to imouto ga imasu.','4 log hain. Papa, mummy aur chhoti behen.']
+    ]},
+    {id:'d8',title:'8. Talking About Hobbies',set:'Anime aur cricket ki baat.',note:'Shumi (hobby) Japan mein dosti shuru karne ka best topic hai.',lines:[
+      ['Kenji','a','しゅみは なんですか。','Shumi wa nan desu ka.','Aapki hobby kya hai?'],
+      ['Rohan','b','アニメと クリケットです！','Anime to kuriketto desu!','Anime aur cricket hai!'],
+      ['Kenji','a','すごいですね！','Sugoi desu ne!','Waah, kamaal hai!']
+    ]},
+    {id:'d9',title:'9. Daily Routines',set:'Subah aur raat ka routine.',note:'Roz subah = maiasa, roz raat = maiban.',lines:[
+      ['Sensei','a','まいあさ なんじに おきますか。','Maiasa nanji ni okimasu ka.','Roz subah kitne baje uthte hain?'],
+      ['Meera','b','ろくじはんに おきます。それから ヨガを します。','Rokuji-han ni okimasu. Sorekara yoga wo shimasu.','6:30 uthti hoon, phir yoga karti hoon.']
+    ]},
+    {id:'d10',title:'10. Konbini (Convenience Store)',set:'7-Eleven / Lawson billing phrases.',note:'Fukuro (bag) aur atatamemasu ka (garam kar doon?) roz sunai dete hain!',lines:[
+      ['Cashier','a','ふくろは いりますか。','Fukuro wa irimasu ka.','Carry bag chahiye kya?'],
+      ['Aarav','b','いいえ、だいじょうぶです。','Iie, daijoubu desu.','Nahi, theek hai.'],
+      ['Cashier','a','おべんとうを あたためますか。','Obentou wo atatamemasu ka.','Lunch box garam kar doon?'],
+      ['Aarav','b','はい、おねがいします！','Hai, onegaishimasu!','Haan, please!']
+    ]}
+  ]
+};
+
+const ALL_H = H_ROWS.flatMap((r)=>r.chars);
+const ALL_K = K_ROWS.flatMap((r)=>r.chars);
+const ALL_KANA = [...ALL_H, ...ALL_K];
+
+/* ==================== 3. SAFE LOCAL STORAGE ==================== */
+const SKEY = 'takumi_jp_v1';
+const DEF = {
+  v:1,
+  profile:{name:'Learner',dailyGoal:10,theme:'light',showRomaji:true,autoPronounce:false,audioRate:0.9},
+  xp:0, streak:1, lastDate:today(), todayCount:0,
+  learnedChars:[], learnedVocab:[], learnedKanji:[], completed:[], scores:{},
+  quizHist:[], srs:{}, revList:[], activity:[], lastRoute:'home'
+};
+
+const Store = {
+  d:null, memOnly:false,
+  init(){
+    try{
+      const raw = localStorage.getItem(SKEY);
+      this.d = raw ? this.clean(JSON.parse(raw)) : structuredClone(DEF);
+    }catch(e){ this.memOnly=true; this.d=structuredClone(DEF); }
+    this.bumpStreak(); this.save();
+  },
+  clean(o){
+    if(!o || typeof o!=='object') return structuredClone(DEF);
+    return {
+      ...structuredClone(DEF), ...o,
+      profile:{...DEF.profile, ...(o.profile||{})},
+      learnedChars:Array.isArray(o.learnedChars)?o.learnedChars:[],
+      learnedVocab:Array.isArray(o.learnedVocab)?o.learnedVocab:[],
+      learnedKanji:Array.isArray(o.learnedKanji)?o.learnedKanji:[],
+      completed:Array.isArray(o.completed)?o.completed:[],
+      scores:o.scores&&typeof o.scores==='object'?o.scores:{},
+      quizHist:Array.isArray(o.quizHist)?o.quizHist:[],
+      srs:o.srs&&typeof o.srs==='object'?o.srs:{},
+      revList:Array.isArray(o.revList)?o.revList:[],
+      activity:Array.isArray(o.activity)?o.activity:[]
+    };
+  },
+  save(){ if(this.memOnly) return; try{ localStorage.setItem(SKEY, JSON.stringify(this.d)); }catch(e){ this.memOnly=true; } },
+  bumpStreak(){
+    const t=today();
+    if(this.d.lastDate!==t){
+      const diff=Math.round((new Date(t)-new Date(this.d.lastDate))/86400000);
+      this.d.streak = diff===1 ? (this.d.streak||0)+1 : 1;
+      this.d.todayCount=0; this.d.lastDate=t;
+    }
+  },
+  addXP(n, log){
+    this.bumpStreak(); this.d.xp+=n; this.d.todayCount+=1;
+    if(log){ this.d.activity.unshift({t:log,d:today(),xp:n}); this.d.activity=this.d.activity.slice(0,8); }
+    this.save();
+  },
+  markDone(id, score, label){
+    if(score > (this.d.scores[id]||0)) this.d.scores[id]=score;
+    if(score>=80 && !this.d.completed.includes(id)){
+      this.d.completed.push(id);
+      this.addXP(50, `Mastered: ${label} (${score}%)`);
+    } else {
+      this.addXP(15, `Practised: ${label} (${score}%)`);
+    }
+    this.save();
+  },
+  reset(){ this.d=structuredClone(DEF); this.save(); }
+};
+
+/* ==================== 4. AUDIO ENGINE (Web Speech API) ==================== */
+const Audio = {
+  voices:[], ja:null, checked:false,
+  init(){
+    if(!('speechSynthesis' in window)){ this.warn(true); return; }
+    const load=()=>{
+      try{
+        this.voices = speechSynthesis.getVoices()||[];
+        this.ja = this.voices.find((v)=>v.lang?.toLowerCase()==='ja-jp') || this.voices.find((v)=>v.lang?.toLowerCase().startsWith('ja')) || null;
+        this.checked=true;
+        this.warn(this.voices.length>0 && !this.ja);
+      }catch(e){ this.warn(true); }
+    };
+    load();
+    if('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged=load;
+  },
+  warn(show){ const b=document.getElementById('vban'); if(b) b.classList.toggle('show',!!show); },
+  speak(txt, rate){
+    if(!txt) return;
+    if(!('speechSynthesis' in window)){ this.warn(true); App.toast('Japanese audio supported nahi hai.'); return; }
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(txt));
+      u.lang='ja-JP';
+      if(this.ja) u.voice=this.ja; else if(this.checked && this.voices.length) this.warn(true);
+      u.rate = rate || Store.d.profile.audioRate || 0.9;
+      u.onerror = ()=>this.warn(true);
+      speechSynthesis.speak(u);
+    }catch(e){ this.warn(true); }
+  }
+};
+
+/* ==================== 5. SPACED REPETITION ENGINE ==================== */
+const SRS = {
+  all(){
+    const out=[];
+    ALL_H.forEach((c)=>out.push({id:c.id,u:'hiragana',lbl:'Hiragana',f:c.char,sub:c.romaji,sp:c.char,bt:`${c.romaji} (${c.indian})`,bb:`Trick: ${c.mnem}\nEx: ${c.exW} (${c.exR}) = ${c.exM}`}));
+    ALL_K.forEach((c)=>out.push({id:c.id,u:'katakana',lbl:'Katakana',f:c.char,sub:c.romaji,sp:c.char,bt:`${c.romaji} (${c.indian})`,bb:`Trick: ${c.mnem}\nEx: ${c.exW} (${c.exR}) = ${c.exM}`}));
+    LESSONS.vocabulary.forEach((v)=>out.push({id:v.id,u:'vocab',lbl:v.cat,f:v.jp,sub:v.rom,sp:v.jp,bt:v.hi,bb:`Pron: ${v.pron}\n${v.usage}\nEx: ${v.sent} (${v.sHi})`}));
+    LESSONS.kanji.forEach((k)=>out.push({id:k.id,u:'kanji',lbl:'N5 Kanji',f:k.char,sub:`${k.kun} / ${k.on}`,sp:k.char,bt:k.meaning,bb:`Story: ${k.story}\nVocab: ${k.vocab}`}));
+    return out;
+  },
+  status(id){
+    const r=Store.d.srs[id];
+    if(!r) return 'new';
+    if((r.s==='mastered'||r.s==='learning') && Date.now()>=r.due) return 'due';
+    return r.s;
+  },
+  mark(id, ok){
+    const now=Date.now(), p=Store.d.srs[id]||{reps:0};
+    if(ok){
+      const reps=p.reps+1, days=reps===1?1:reps===2?3:reps*3;
+      Store.d.srs[id]={reps, s:reps>=3?'mastered':'learning', due:now+days*86400000};
+      Store.addXP(5);
+    }else{
+      Store.d.srs[id]={reps:0, s:'learning', due:now+600000};
+      if(!Store.d.revList.includes(id)) Store.d.revList.push(id);
+      Store.save();
+    }
+  },
+  stats(list){ const s={new:0,learning:0,due:0,mastered:0}; list.forEach((c)=>s[this.status(c.id)]++); return s; }
+};
+
+/* ==================== 6. PURE VANILLA JS .ZIP GENERATOR ==================== */
+const ZipBuilder = {
+  crcTable: (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })(),
+  crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = this.crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  },
+  create(files) {
+    const enc = new TextEncoder();
+    const locals = [], centrals = [];
+    let offset = 0;
+    files.forEach(({ name, content }) => {
+      const nb = enc.encode(name), cb = enc.encode(content), crc = this.crc32(cb);
+      const lh = new Uint8Array(30 + nb.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, cb.length, true); lv.setUint32(22, cb.length, true);
+      lv.setUint16(26, nb.length, true); lh.set(nb, 30);
+      locals.push(lh, cb);
+
+      const ch = new Uint8Array(46 + nb.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, cb.length, true); cv.setUint32(24, cb.length, true);
+      cv.setUint16(28, nb.length, true); cv.setUint32(42, offset, true); ch.set(nb, 46);
+      centrals.push(ch);
+      offset += lh.length + cb.length;
+    });
+    const cdSize = centrals.reduce((a, b) => a + b.length, 0);
+    const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    return new Blob([...locals, ...centrals, eocd], { type: 'application/zip' });
+  },
+  downloadSiteZip() {
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const readme = `# TAKUMÍ.jp — Japanese Learning Ecosystem (Hinglish)\n\n## How to Run\nDouble-click index.html in Chrome/Edge/Safari.\n\n## Deploy Free on GitHub Pages\n1. Create a GitHub repository (e.g. takumi-jp).\n2. Upload index.html.\n3. Go to Settings -> Pages -> Deploy from branch (main / root).\n`;
+    const blob = this.create([
+      { name: 'takumi-jp/index.html', content: html },
+      { name: 'takumi-jp/README.md', content: readme }
+    ]);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'takumi-jp.zip';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    App.toast('takumi-jp.zip download ho gaya! 📦');
+  }
+};
+
+/* ==================== 7. PRACTICE & QUIZ ENGINE ==================== */
+const Quiz = {
+  cur:null, tmr:null,
+  stop(){ if(this.tmr){ clearInterval(this.tmr); this.tmr=null; } },
+  start(cfg){
+    this.stop();
+    this.cur = {
+      ...cfg, i:0, ok:0, mistakes:[], answered:false, chosen:null, selTiles:[],
+      rem:cfg.timed||0, startT:Date.now(), done:false, fb:null, revMode:false, origCfg:cfg
+    };
+    if(this.cur.rem>0){
+      this.tmr=setInterval(()=>{
+        if(!this.cur) return this.stop();
+        this.cur.rem--;
+        const el=document.getElementById('qTimer'); if(el) el.textContent=`⏱️ ${this.cur.rem}s`;
+        if(this.cur.rem<=0){ this.stop(); this.finish(); }
+      },1000);
+    }
+    App.route='quiz-active'; App.updateNav(); App.renderQuiz();
+    const f=this.cur.qs[0];
+    if(f?.audio && (f.auto || Store.d.profile.autoPronounce)) setTimeout(()=>Audio.speak(f.audio),220);
+  },
+  kanaQs(row, script){
+    const pool = script==='hiragana'?ALL_H:ALL_K;
+    const list = row ? row.chars : shuf(pool).slice(0,8);
+    const qs=[];
+    list.forEach((c)=>{
+      const d=shuf(pool.filter((x)=>x.romaji!==c.romaji)).slice(0,3);
+      qs.push({type:'mcq',tag:'Japanese → Romaji',prompt:`Is ${script} character ka sahi Romaji kya hai?`,big:c.char,audio:c.char,
+        opts:shuf([c,...d]).map((x)=>({t:x.romaji,ok:x.char===c.char})),ansLbl:`${c.char} (${c.romaji})`});
+      qs.push({type:'mcq',tag:'Audio → Character',prompt:'Audio suno aur sahi character chuno:',audio:c.char,auto:true,audioOnly:true,
+        opts:shuf([c,...d]).map((x)=>({t:x.char,jp:true,ok:x.char===c.char})),ansLbl:`${c.char} (${c.romaji})`});
+    });
+    if(script==='katakana'){
+      const s=list[0];
+      qs.push({type:'mcq',tag:'Hiragana vs Katakana',prompt:`"${s.romaji}" ka KATAKANA character kaunsa hai?`,
+        opts:shuf([{t:s.char,jp:true,ok:true},{t:s.pair||'あ',jp:true,ok:false},{t:pool[0].char===s.char?pool[1].char:pool[0].char,jp:true,ok:false},{t:ALL_H[3].char,jp:true,ok:false}]),ansLbl:`${s.char} (Katakana)`});
+    }else{
+      const wc=list.find((x)=>x.exW.length>=2 && x.exW.length<=5)||list[0];
+      qs.push({type:'arr',tag:'Word Arrangement',prompt:`Sahi order mein jodo: "${wc.exR}" (${wc.exM})`,audio:wc.exW,
+        tiles:shuf([...wc.exW].map((t,i)=>({id:i,t}))),ans:wc.exW,exp:`Sahi word: ${wc.exW} (${wc.exR}) = ${wc.exM}`});
+    }
+    return shuf(qs).slice(0, row?Math.min(8,qs.length):10);
+  },
+  vocabQs(n=8, listenOnly=false){
+    return shuf(LESSONS.vocabulary).slice(0,n).map((v,i)=>{
+      const o=shuf(LESSONS.vocabulary.filter((x)=>x.id!==v.id)).slice(0,3);
+      if(listenOnly || i%3===1){
+        return {type:'mcq',tag:'Audio → Meaning',prompt:'Word suno aur sahi Hinglish matlab chuno:',audio:v.jp,auto:true,audioOnly:true,
+          opts:shuf([v,...o]).map((x)=>({t:x.hi,ok:x.id===v.id})),ansLbl:`${v.jp} = ${v.hi}`};
+      }
+      return {type:'mcq',tag:'Meaning Identification',prompt:'Is Japanese word ka matlab kya hai?',big:v.jp,sub:v.rom,audio:v.jp,
+        opts:shuf([v,...o]).map((x)=>({t:x.hi,ok:x.id===v.id})),ansLbl:`${v.jp} = ${v.hi}`};
+    });
+  },
+  startN5Mock(timed=180){
+    const qs=[
+      ...this.kanaQs(null,'hiragana').slice(0,2),
+      ...this.kanaQs(null,'katakana').slice(0,2),
+      ...this.vocabQs(3,false),
+      ...shuf(LESSONS.grammar).slice(0,3).map((g)=>{
+        const q=g.quiz[0];
+        return {type:'mcq',tag:`Grammar Ch.${g.num}`,prompt:q.q,opts:q.o.map((t,i)=>({t,ok:i===q.a})),exp:q.e,ansLbl:q.o[q.a]};
+      }),
+      {type:'mcq',tag:'Missing Character',prompt:'Blank bharo ("Thank you"): あり___とう',
+        opts:[{t:'が',jp:true,ok:true},{t:'か',jp:true,ok:false},{t:'さ',jp:true,ok:false},{t:'た',jp:true,ok:false}],ansLbl:'ありがとう (が)'},
+      {type:'arr',tag:'Sentence Arrangement',prompt:'Sentence banao: "Main paani peeta hoon."',audio:'わたしは みずを のみます。',
+        tiles:shuf([{id:1,t:'わたしは'},{id:2,t:'みずを'},{id:3,t:'のみます。'}]),ans:'わたしはみずをのみます。',exp:'わたしは みずを のみます。'},
+      (()=>{
+        const k=shuf(LESSONS.kanji)[0], o=shuf(LESSONS.kanji.filter((x)=>x.id!==k.id)).slice(0,3);
+        return {type:'mcq',tag:'Kanji Recognition',prompt:'Is Kanji ka sahi matlab kya hai?',big:k.char,audio:k.char,
+          opts:shuf([k,...o]).map((x)=>({t:x.meaning,ok:x.id===k.id})),ansLbl:`${k.char} = ${k.meaning}`};
+      })(),
+      (()=>{
+        const r=LESSONS.reading[2];
+        return {type:'mcq',tag:'Reading Comprehension',prompt:`Padho: "${r.jp}" — ${r.q.t}`,audio:r.jp,
+          opts:r.q.o.map((t,i)=>({t,ok:i===r.q.a})),exp:r.q.e,ansLbl:r.q.o[r.q.a]};
+      })()
+    ];
+    this.start({title:timed?'JLPT N5 Timed Mixed Mock':'JLPT N5 Practice Exam',topic:'JLPT N5',chId:'n5-mock',timed,qs:shuf(qs)});
+  },
+  pick(idx){
+    const c=this.cur; if(!c||c.answered) return;
+    const q=c.qs[c.i], opt=q.opts[idx];
+    c.answered=true; c.chosen=idx;
+    if(opt.ok){ c.ok++; c.fb={ok:true,txt:q.exp||`Sahi jawab! 🎉 Tumne ${q.ansLbl} ko correctly identify kiya.`}; }
+    else{ c.mistakes.push({q,picked:opt.t}); c.fb={ok:false,txt:`Arre, is baar galti ho gayi. Tumne "${opt.t}" chuna, lekin sahi jawab hai "${q.ansLbl}". Ek baar pronunciation suno aur yaad kar lo!`}; }
+    App.renderQuiz();
+  },
+  tile(id){
+    const c=this.cur; if(!c||c.answered) return;
+    const p=c.selTiles.indexOf(id); if(p>=0) c.selTiles.splice(p,1); else c.selTiles.push(id);
+    App.renderQuiz();
+  },
+  checkArr(){
+    const c=this.cur; if(!c||c.answered) return;
+    const q=c.qs[c.i], built=c.selTiles.map((id)=>q.tiles.find((t)=>t.id===id)?.t||'').join('');
+    c.answered=true;
+    if(built===q.ans){ c.ok++; c.fb={ok:true,txt:`Sahi jawab! 🎉 ${q.exp}`}; }
+    else{ c.mistakes.push({q,picked:built||'(empty)'}); c.fb={ok:false,txt:`Thodi galti ho gayi! Tumhara answer: "${built}". Sahi: ${q.exp}`}; }
+    App.renderQuiz();
+  },
+  next(){
+    const c=this.cur; if(!c) return;
+    if(c.i+1>=c.qs.length) return this.finish();
+    c.i++; c.answered=false; c.chosen=null; c.selTiles=[]; c.fb=null;
+    App.renderQuiz();
+    const cur=c.qs[c.i];
+    if(cur?.audio && (cur.auto || Store.d.profile.autoPronounce)) setTimeout(()=>Audio.speak(cur.audio),200);
+  },
+  finish(){
+    this.stop();
+    const c=this.cur; if(!c) return;
+    const tot=c.qs.length, pct=tot?Math.round((c.ok/tot)*100):0, sec=Math.max(1,Math.round((Date.now()-c.startT)/1000));
+    c.done=true; c.res={tot,ok:c.ok,no:tot-c.ok,pct,sec};
+    Store.d.quizHist.unshift({title:c.title,topic:c.topic,pct,ok:c.ok,tot,d:today()});
+    Store.d.quizHist=Store.d.quizHist.slice(0,20);
+    if(c.chId) Store.markDone(c.chId, pct, c.title);
+    else Store.addXP(pct>=80?35:15, `Quiz: ${c.title} (${pct}%)`);
+    App.renderQuiz();
+  }
+};
+
+/* ==================== 8. WRITING CANVAS ==================== */
+const Pad = {
+  cv:null, ctx:null, on:false, strokes:[], cur:[], ghost:true,
+  init(ch){
+    this.cv=document.getElementById('wCanvas'); if(!this.cv) return;
+    const r=this.cv.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    this.cv.width=Math.max(240,r.width)*dpr; this.cv.height=Math.max(240,r.height)*dpr;
+    this.ctx=this.cv.getContext('2d'); this.ctx.scale(dpr,dpr);
+    this.strokes=[]; this.cur=[];
+    const pt=(e)=>{const b=this.cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return{x:p.clientX-b.left,y:p.clientY-b.top};};
+    const dn=(e)=>{e.preventDefault();this.on=true;this.cur=[pt(e)];this.draw();};
+    const mv=(e)=>{if(!this.on)return;e.preventDefault();this.cur.push(pt(e));this.draw();};
+    const up=()=>{if(!this.on)return;this.on=false;if(this.cur.length)this.strokes.push(this.cur);this.cur=[];this.draw();};
+    this.cv.onmousedown=dn; this.cv.onmousemove=mv; window.onmouseup=up;
+    this.cv.ontouchstart=dn; this.cv.ontouchmove=mv; this.cv.ontouchend=up;
+    const g=document.getElementById('cGhost'); if(g && ch) g.textContent=ch;
+  },
+  draw(){
+    if(!this.ctx||!this.cv) return;
+    const r=this.cv.getBoundingClientRect();
+    this.ctx.clearRect(0,0,r.width,r.height);
+    this.ctx.lineCap='round'; this.ctx.lineJoin='round'; this.ctx.lineWidth=8;
+    this.ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#2B2B2B';
+    [...this.strokes,...(this.cur.length?[this.cur]:[])].forEach((st)=>{
+      this.ctx.beginPath(); this.ctx.moveTo(st[0].x,st[0].y);
+      for(let i=1;i<st.length;i++) this.ctx.lineTo(st[i].x,st[i].y);
+      if(st.length===1) this.ctx.lineTo(st[0].x+.5,st[0].y+.5);
+      this.ctx.stroke();
+    });
+  },
+  clear(){this.strokes=[];this.cur=[];this.draw();},
+  undo(){this.strokes.pop();this.draw();},
+  toggleGhost(){this.ghost=!this.ghost;const g=document.getElementById('cGhost');if(g)g.style.opacity=this.ghost?'.14':'0';}
+};
+
+/* ==================== 9. MAIN APP & ALL VIEWS ==================== */
+const App = {
+  route:'home', p:{},
+  ui:{cIdx:0,cFlip:false,vq:'',vcat:'All',sf:'all',sq:[],si:0,sFlip:false,rt:{},wChar:'あ',lSpeed:0.9,micMsg:''},
+
+  init(){
+    Store.init(); Audio.init(); this.applyPrefs();
+    document.addEventListener('click',(e)=>{
+      const b=e.target.closest('[data-speak]');
+      if(b){ e.stopPropagation(); Audio.speak(b.getAttribute('data-speak'), parseFloat(b.getAttribute('data-rate')||'0')||undefined); }
+    });
+    this.go(Store.d.lastRoute||'home',{},false);
+  },
+  applyPrefs(){
+    const p=Store.d.profile;
+    document.documentElement.setAttribute('data-theme',p.theme==='dark'?'dark':'light');
+    document.body.classList.toggle('hide-romaji',!p.showRomaji);
+    const tb=document.getElementById('thmBtn'); if(tb) tb.textContent=p.theme==='dark'?'☀️':'🌙';
+    const rb=document.getElementById('romBtn'); if(rb){ rb.classList.toggle('active',p.showRomaji); rb.textContent=p.showRomaji?'Aa Romaji: ON':'Aa Romaji: OFF'; }
+  },
+  toggleTheme(){ Store.d.profile.theme=Store.d.profile.theme==='dark'?'light':'dark'; Store.save(); this.applyPrefs(); if(Pad.cv)Pad.draw(); this.toast(Store.d.profile.theme==='dark'?'Dark Mode ON 🌙':'Light Mode ON ☀️'); },
+  toggleRomaji(){ Store.d.profile.showRomaji=!Store.d.profile.showRomaji; Store.save(); this.applyPrefs(); this.toast(Store.d.profile.showRomaji?'Romaji ON':'Romaji Hidden — asli Japanese padho! 💪'); },
+  toast(m){ const e=document.getElementById('toast'); if(!e)return; e.textContent=m; e.classList.add('show'); clearTimeout(this._t); this._t=setTimeout(()=>e.classList.remove('show'),2500); },
+  modal(t,m,fn){ document.getElementById('mTitle').textContent=t; document.getElementById('mMsg').textContent=m; document.getElementById('mOk').onclick=()=>{this.closeModal();fn();}; document.getElementById('modal').classList.add('open'); },
+  closeModal(){ document.getElementById('modal').classList.remove('open'); },
+
+  go(r, p={}, save=true){
+    if(r!=='quiz-active') Quiz.stop();
+    this.route=r; this.p=p;
+    if(save && ['home','learn','quiz','cards','guide','profile'].includes(r)){ Store.d.lastRoute=r; Store.save(); }
+    if(r==='chapter'){ this.ui.cIdx=0; this.ui.cFlip=false; }
+    if(r==='cards'){ this.buildSrsQueue(); }
+    this.updateNav(); this.render(); window.scrollTo(0,0);
+  },
+  updateNav(){
+    const m={home:'home',learn:'learn',unit:'learn',chapter:'learn',quiz:'quiz','quiz-active':'quiz',cards:'cards',guide:'guide',profile:'profile'};
+    const a=m[this.route]||'home';
+    document.querySelectorAll('[data-nav]').forEach((b)=>b.classList.toggle('active',b.getAttribute('data-nav')===a));
+  },
+  stats(){
+    const tot = 8 + 11 + 11 + 5 + 22 + 3; // 60 trackable milestones
+    const done = Store.d.completed.length;
+    const pct = Math.min(100, Math.round((done/tot)*100));
+    const srs = SRS.stats(SRS.all());
+    const lvl = Store.d.xp<150?'Level 1 — Bilkul Zero':Store.d.xp<450?'Level 2 — Kana Explorer':Store.d.xp<900?'Level 3 — Sentence Builder':'Level 4 — JLPT N5 Challenger';
+    return {tot,done,pct,srs,lvl};
+  },
+  nextRec(){
+    const d=Store.d.completed;
+    const u0=LESSONS.units[0].chapters.find((c)=>!d.includes(c.id)); if(u0) return {l:`Unit 0: ${u0.title}`,r:'chapter',p:{u:'unit-0',c:u0.id}};
+    const h=H_ROWS.find((x)=>!d.includes(x.id)); if(h) return {l:`Unit 1 Hiragana: ${h.title}`,r:'chapter',p:{u:'unit-1',c:h.id}};
+    const k=K_ROWS.find((x)=>!d.includes(x.id)); if(k) return {l:`Unit 2 Katakana: ${k.title}`,r:'chapter',p:{u:'unit-2',c:k.id}};
+    const g=LESSONS.grammar.find((x)=>!d.includes(x.id)); if(g) return {l:`Unit 5 Grammar: ${g.num}. ${g.title}`,r:'chapter',p:{u:'unit-5',c:g.id}};
+    return {l:'Unit 10: JLPT N5 Mock Exam',r:'unit',p:{u:'unit-10'}};
+  },
+
+  render(){
+    const el=document.getElementById('view'); if(!el) return;
+    if(this.route==='quiz-active') return this.renderQuiz();
+    const map={
+      home:()=>this.vHome(), learn:()=>this.vLearn(), unit:()=>this.vUnit(this.p.u),
+      chapter:()=>this.vChapter(this.p.u,this.p.c), quiz:()=>this.vQuizHub(),
+      cards:()=>this.vCards(), guide:()=>this.vGuide(), profile:()=>this.vProfile()
+    };
+    el.innerHTML=(map[this.route]||map.home)();
+    if(this.route==='unit' && this.p.u==='unit-7') setTimeout(()=>Pad.init(this.ui.wChar),40);
+  },
+
+  /* ---------- HOME DASHBOARD ---------- */
+  vHome(){
+    const st=this.stats(), rec=this.nextRec();
+    const gPct=Math.min(100,Math.round((Store.d.todayCount/Store.d.profile.dailyGoal)*100));
+    const due=st.srs.due+st.srs.learning;
+    const badges=[
+      ['🌱','Pehla Kadam',Store.d.xp>=10],['あ','Hiragana 10+',Store.d.learnedChars.filter(x=>x.startsWith('hiragana_')).length>=10],
+      ['ア','Katakana 10+',Store.d.learnedChars.filter(x=>x.startsWith('katakana_')).length>=10],['🏆','Quiz Master',Store.d.completed.length>=1],
+      ['🔥','3-Day Streak',Store.d.streak>=3]
+    ];
+    return `<div class="stack">
+      <section class="hero">
+        <div class="hdeco" aria-hidden="true">日本語</div>
+        <span class="badge b-sak">🌸 Complete JLPT N5 Ecosystem for Indian Beginners</span>
+        <h1 style="margin-top:8px">Japanese seekho, bilkul zero se — apni bhasha mein!</h1>
+        <p class="muted" style="max-width:620px">Namaste <strong>${esc(Store.d.profile.name)}</strong>! Step-by-step Hiragana, Katakana, Vocabulary, Grammar, Audio, Writing Pad aur N5 Prep — sab ek hi jagah simple Hinglish mein.</p>
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-p" onclick="App.go('${rec.r}',${esc(JSON.stringify(rec.p))})">▶ Continue Learning</button>
+          <button class="btn btn-s" onclick="App.go('guide')">🧭 Beginner Guide</button>
+          <button class="btn btn-g" onclick="App.go('learn')">📚 All 11 Units</button>
+        </div>
+        <div class="sm muted" style="margin-top:10px"><strong>Recommended Next:</strong> ${esc(rec.l)}</div>
+      </section>
+
+      <section class="g4">
+        <div class="stat"><span class="xs muted">🔥 Daily Streak</span><span class="snum">${Store.d.streak} Din</span><span class="xs muted">${Store.d.xp} XP</span></div>
+        <div class="stat"><span class="xs muted">📈 Course Progress</span><span class="snum">${st.pct}%</span><span class="xs muted">${st.done}/${st.tot} mastered</span></div>
+        <div class="stat"><span class="xs muted">あ Learned Kana</span><span class="snum">${Store.d.learnedChars.length}/92</span><span class="xs muted">Vocab: ${Store.d.learnedVocab.length}/36</span></div>
+        <div class="stat"><span class="xs muted">🃏 Revision Due</span><span class="snum">${due}</span><span class="xs muted">Mastered: ${st.srs.mastered}</span></div>
+      </section>
+
+      <section class="g2">
+        <div class="card">
+          <div class="btw"><h3>🎯 Today's Learning Goal</h3><span class="badge b-mint">${Store.d.todayCount}/${Store.d.profile.dailyGoal} items</span></div>
+          <p class="sm muted">${st.lvl}</p>
+          <div class="pbar"><div class="pfill mint" style="width:${gPct}%"></div></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-s btn-sm" onclick="App.go('cards')">🃏 Revise Flashcards</button>
+            <button class="btn btn-s btn-sm" onclick="App.go('unit',{u:'unit-7'})">✍️ Writing Pad</button>
+            <button class="btn btn-s btn-sm" onclick="App.go('unit',{u:'unit-4'})">📖 Vocabulary</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🏅 Achievement Badges</h3>
+          <div class="row" style="margin-top:8px">
+            ${badges.map(([i,n,u])=>`<span class="badge ${u?'b-mint':''}" style="opacity:${u?1:.45}">${i} ${n}</span>`).join('')}
+          </div>
+          <h4 style="margin-top:14px" class="sm">Recent Activity</h4>
+          ${Store.d.activity.length?Store.d.activity.slice(0,3).map(a=>`<div class="xs muted">• ${esc(a.t)} (+${a.xp} XP)</div>`).join(''):`<div class="xs muted">Aaj ka pehla lesson shuru karo! 🌱</div>`}
+        </div>
+      </section>
+    </div>`;
+  },
+
+  /* ---------- CURRICULUM HUB (SEEKHO) ---------- */
+  vLearn(){
+    const done=Store.d.completed;
+    const prog=(u)=>{
+      if(u.type==='foundation'){ const n=u.chapters.filter(c=>done.includes(c.id)).length; return [n,u.chapters.length]; }
+      if(u.type==='kana'){ const n=u.rows.filter(r=>done.includes(r.id)).length; return [n,u.rows.length]; }
+      if(u.type==='extended'){ const n=u.chapters.filter(c=>done.includes(c.id)).length; return [n,u.chapters.length]; }
+      if(u.type==='grammar'){ const n=LESSONS.grammar.filter(g=>done.includes(g.id)).length; return [n,LESSONS.grammar.length]; }
+      if(u.type==='vocab') return [Store.d.learnedVocab.length,LESSONS.vocabulary.length];
+      if(u.type==='kanji') return [Store.d.learnedKanji.length,LESSONS.kanji.length];
+      return [done.includes('n5-mock')?1:0,1];
+    };
+    return `<div class="stack">
+      <div class="btw">
+        <div><h1>📘 Complete Japanese Curriculum</h1><p class="muted sm">Unit 0 se lekar JLPT N5 tak — bilkul structured sequence mein seekho.</p></div>
+        <button class="btn btn-s btn-sm" onclick="App.go('guide')">🧭 First-Time Guide</button>
+      </div>
+      <div class="g2">
+        ${LESSONS.units.map((u)=>{
+          const [a,b]=prog(u), pct=b?Math.round((a/b)*100):0;
+          return `<article class="ucard">
+            <div class="btw"><span class="unum">${u.num}</span><span class="badge ${pct===100?'b-mint':'b-sak'}">${a}/${b} (${pct}%)</span></div>
+            <h3>${esc(u.title)}</h3>
+            <p class="sm muted">${esc(u.desc)}</p>
+            <div class="pbar"><div class="pfill ${pct===100?'mint':''}" style="width:${pct}%"></div></div>
+            <button class="btn btn-p btn-sm" onclick="App.go('unit',{u:'${u.id}'})">Open ${u.num} →</button>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>`;
+  },
+
+  /* ---------- UNIT VIEWS ---------- */
+  vUnit(uid){
+    const u=LESSONS.units.find(x=>x.id===uid);
+    if(!u) return this.vLearn();
+    const back=`<div class="row"><button class="btn btn-g btn-sm" onclick="App.go('learn')">← All Units</button><span class="unum">${u.num}</span></div>`;
+    const prereqBox = u.prereq && u.prereq==='unit-2' && Store.d.learnedChars.length<20
+      ? `<div class="callout tip"><div class="ctitle">💡 Progressive Learning Tip</div>Yeh unit tab sabse aasaan lagti hai jab aapne pehle Unit 1 (Hiragana) aur Unit 2 (Katakana) kar liye hon. Aap chahein toh abhi explore kar sakte hain!</div>` : '';
+
+    if(u.type==='foundation'){
+      return `<div class="stack">${back}<h1>${esc(u.title)}</h1><p class="muted">${esc(u.desc)}</p>
+        ${u.chapters.map(c=>{
+          const ok=Store.d.completed.includes(c.id);
+          return `<button class="chbtn ${ok?'done':''}" onclick="App.go('chapter',{u:'${uid}',c:'${c.id}'})">
+            <div><strong>${esc(c.title)}</strong><div class="xs muted">${esc(c.obj)}</div></div>
+            <span class="badge ${ok?'b-mint':''}">${ok?'✓ Mastered':'Start →'}</span>
+          </button>`;
+        }).join('')}</div>`;
+    }
+
+    if(u.type==='kana'){
+      const isH=u.script==='hiragana';
+      return `<div class="stack">${back}
+        <div class="btw"><div><h1>${esc(u.title)}</h1><p class="muted sm">${esc(u.desc)}</p></div>
+          <button class="btn btn-p btn-sm" onclick="Quiz.start({title:'Full ${isH?'Hiragana':'Katakana'} Unit Test',topic:'${u.script}',qs:Quiz.kanaQs(null,'${u.script}')})">🎯 Full Unit Test</button>
+        </div>
+        ${u.rows.map(r=>{
+          const ok=Store.d.completed.includes(r.id);
+          const lrn=r.chars.filter(c=>Store.d.learnedChars.includes(c.id)).length;
+          return `<button class="chbtn ${ok?'done':''}" onclick="App.go('chapter',{u:'${uid}',c:'${r.id}'})">
+            <div><strong>${esc(r.title)}</strong><div class="xs muted">${esc(r.sub)} • Learned: ${lrn}/${r.chars.length}</div></div>
+            <span class="badge ${ok?'b-mint':'b-sak'}">${ok?'✓ Mastered':(Store.d.scores[r.id]?`Best ${Store.d.scores[r.id]}%`:'Learn →')}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+    }
+
+    if(u.type==='extended'){
+      return `<div class="stack">${back}<h1>${esc(u.title)}</h1><p class="muted">${esc(u.desc)}</p>
+        ${u.chapters.map(c=>{
+          const ok=Store.d.completed.includes(c.id);
+          return `<button class="chbtn ${ok?'done':''}" onclick="App.go('chapter',{u:'${uid}',c:'${c.id}'})">
+            <div><strong>${esc(c.title)}</strong><div class="xs muted">${esc(c.intro.slice(0,80))}...</div></div>
+            <span class="badge ${ok?'b-mint':''}">${ok?'✓ Mastered':'Learn →'}</span>
+          </button>`;
+        }).join('')}</div>`;
+    }
+
+    if(u.type==='vocab') return this.vVocab(back);
+    if(u.type==='grammar'){
+      return `<div class="stack">${back}<h1>${esc(u.title)}</h1><p class="muted">${esc(u.desc)}</p>
+        ${LESSONS.grammar.map(g=>{
+          const ok=Store.d.completed.includes(g.id);
+          return `<button class="chbtn ${ok?'done':''}" onclick="App.go('chapter',{u:'unit-5',c:'${g.id}'})">
+            <div><strong>${g.num}. ${esc(g.title)}</strong><div class="xs muted">${esc(g.why)}</div></div>
+            <span class="badge ${ok?'b-mint':''}">${ok?'✓ Mastered':'Study →'}</span>
+          </button>`;
+        }).join('')}</div>`;
+    }
+    if(u.type==='listening') return this.vListening(back);
+    if(u.type==='reading') return this.vReading(back);
+    if(u.type==='kanji') return this.vKanji(back, prereqBox);
+    if(u.type==='dialogues') return this.vDialogues(back);
+    if(u.type==='n5prep') return this.vN5Prep(back);
+    return this.vLearn();
+  },
+
+  /* ---------- CHAPTER VIEWS (Foundation / Kana Flip Cards / Extended / Grammar) ---------- */
+  vChapter(uid, chId){
+    const u=LESSONS.units.find(x=>x.id===uid);
+    if(!u) return this.vLearn();
+    const back=`<button class="btn btn-g btn-sm" onclick="App.go('unit',{u:'${uid}'})">← Back to ${u.num}</button>`;
+
+    if(u.type==='foundation'){
+      const c=u.chapters.find(x=>x.id===chId)||u.chapters[0];
+      const idx=u.chapters.indexOf(c), nxt=u.chapters[idx+1];
+      return `<div class="stack">${back}
+        <div class="card">
+          <span class="badge b-sak">Unit 0 • Foundation</span>
+          <h1 style="margin-top:6px">${esc(c.title)}</h1>
+          <div class="warm sm" style="margin:10px 0"><strong>🎯 Learning Objective:</strong> ${esc(c.obj)}</div>
+          <p>${esc(c.intro)}</p>
+          <p style="white-space:pre-line">${esc(c.concept)}</p>
+          <h3>Visual Examples</h3>
+          <div class="g2" style="margin-bottom:12px">
+            ${c.ex.map(([jp,rm,hi])=>`<div class="warm"><div class="btw"><span class="jp" style="font-size:1.35rem;font-weight:700">${esc(jp)}</span><button class="abtn" data-speak="${esc(jp)}">🔊 Suno</button></div><div class="romaji-h sm muted">${esc(rm)}</div><div class="sm"><strong>${esc(hi)}</strong></div></div>`).join('')}
+          </div>
+          <div class="callout tip" style="margin-bottom:10px"><div class="ctitle">💡 Beginner Tip</div>${esc(c.tip)}</div>
+          <div class="callout mistake" style="margin-bottom:14px"><div class="ctitle">⚠️ Indian Learner Mistake</div>${esc(c.mistake)}</div>
+          <div class="card" style="border-color:var(--sakura)">
+            <h3>✅ Test Yourself (Mastery Check)</h3>
+            <p class="sm"><strong>${esc(c.q.t)}</strong></p>
+            <div class="stack">${c.q.o.map((opt,i)=>`<button class="qopt" onclick="App.checkMini(this,${i===c.q.a},'${c.id}','${esc(c.title)}','${esc(c.q.e)}')">${esc(opt)}</button>`).join('')}</div>
+            <div id="miniFb" style="margin-top:10px"></div>
+          </div>
+          <div class="btw" style="margin-top:14px">
+            <span></span>
+            ${nxt?`<button class="btn btn-p" onclick="App.go('chapter',{u:'unit-0',c:'${nxt.id}'})">Next Chapter →</button>`:`<button class="btn btn-p" onclick="App.go('unit',{u:'unit-1'})">Start Unit 1: Hiragana →</button>`}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    if(u.type==='kana'){
+      const row=u.rows.find(x=>x.id===chId)||u.rows[0];
+      const idx=Math.min(this.ui.cIdx, row.chars.length-1);
+      const ch=row.chars[idx];
+      const isLearned=Store.d.learnedChars.includes(ch.id);
+      const isRev=Store.d.revList.includes(ch.id);
+      const rowIdx=u.rows.indexOf(row), nxtRow=u.rows[rowIdx+1];
+      const lrnCount=row.chars.filter(x=>Store.d.learnedChars.includes(x.id)).length;
+      const pct=Math.round((lrnCount/row.chars.length)*100);
+
+      return `<div class="stack">
+        <div class="btw">${back}<span class="badge b-mint">Progress: ${lrnCount}/${row.chars.length} learned</span></div>
+        <div class="card">
+          <h2>${esc(row.title)}</h2>
+          <p class="sm muted">${esc(row.sub)} — Card par tap karo flip karne ke liye, 🔊 audio suno aur "Mark Learned" dabao!</p>
+          <div class="pbar" style="margin-bottom:12px"><div class="pfill mint" style="width:${pct}%"></div></div>
+          <div class="kgrid" style="margin-bottom:16px">
+            ${row.chars.map((c,i)=>`<button class="kmini ${Store.d.learnedChars.includes(c.id)?'learned':''} ${i===idx?'active':''}" onclick="App.selCard(${i})">
+              <span class="c">${c.char}</span><span class="xs muted">${c.romaji} ${Store.d.learnedChars.includes(c.id)?'✓':''}</span>
+            </button>`).join('')}
+          </div>
+
+          <!-- INTERACTIVE 3D FLIP CHARACTER CARD -->
+          <div class="stage">
+            <div class="fcard ${this.ui.cFlip?'flipped':''}" onclick="App.flipCard()" role="button" tabindex="0" aria-label="Flip character card">
+              <div class="fface">
+                <div class="btw"><span class="badge b-sak">${u.script.toUpperCase()} • ${idx+1}/${row.chars.length}</span><span class="xs muted">👆 Tap to Flip</span></div>
+                <div style="text-align:center;margin:12px 0">
+                  <div class="kgiant">${ch.char}</div>
+                  <div style="font-size:1.5rem;font-weight:800;color:var(--sakura)">${esc(ch.romaji)}</div>
+                  <div class="sm muted">${esc(ch.indian)}</div>
+                  ${ch.pair?`<div class="xs muted" style="margin-top:4px">${u.script==='katakana'?'Hiragana':'Katakana'} partner: <strong class="jp" style="font-size:1.1rem">${ch.pair}</strong></div>`:''}
+                </div>
+                <div class="btw">
+                  <button class="abtn" data-speak="${ch.char}">🔊 Suno (${ch.romaji})</button>
+                  <button class="btn btn-s btn-sm" onclick="event.stopPropagation();App.openWrite('${ch.char}')">✍️ Write It</button>
+                </div>
+              </div>
+              <div class="fface fback">
+                <div class="btw"><strong class="jp" style="font-size:1.4rem">${ch.char} (${ch.romaji})</strong><span class="xs muted">👆 Flip Back</span></div>
+                <div class="sm" style="margin:8px 0">
+                  <div><strong>🗣️ Pronunciation:</strong> ${esc(ch.pron)} — ${esc(ch.indian)}</div>
+                  <div style="margin-top:5px"><strong>🧠 Yaad Rakhne Ka Tarika:</strong> ${esc(ch.mnem)}</div>
+                  <div style="margin-top:5px"><strong>✍️ Strokes (${ch.strokes}):</strong> ${esc(ch.guide)}</div>
+                </div>
+                <div class="warm sm">
+                  <div class="btw">
+                    <span><strong>Example:</strong> <span class="jp" style="font-size:1.15rem">${esc(ch.exW)}</span> <span class="romaji-h">(${esc(ch.exR)})</span></span>
+                    <button class="abtn" data-speak="${esc(ch.exW)}">🔊</button>
+                  </div>
+                  <div><strong>Meaning:</strong> ${esc(ch.exM)} — <span class="muted">${esc(ch.exU)}</span></div>
+                  <div style="margin-top:6px;border-top:1px solid var(--bdr);padding-top:6px">
+                    <div class="btw"><span class="jp">${esc(ch.sent)}</span><button class="abtn" data-speak="${esc(ch.sent)}">🔊</button></div>
+                    <div class="romaji-h xs muted">${esc(ch.sRom)}</div>
+                    <div class="xs"><strong>${esc(ch.sHi)}</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:center;margin-top:16px">
+            <button class="btn btn-s btn-sm" onclick="App.selCard(${Math.max(0,idx-1)})" ${idx===0?'disabled':''}>← Prev</button>
+            <button class="btn ${isLearned?'btn-m':'btn-p'} btn-sm" onclick="App.toggleLearned('${ch.id}','${ch.char}')">${isLearned?'✓ Learned':'✓ Mark Learned'}</button>
+            <button class="btn btn-s btn-sm" onclick="App.toggleRev('${ch.id}')">${isRev?'★ In Revision':'☆ Add Revision'}</button>
+            <button class="btn btn-s btn-sm" onclick="App.selCard(${Math.min(row.chars.length-1,idx+1)})" ${idx===row.chars.length-1?'disabled':''}>Next →</button>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="callout tip"><div class="ctitle">💡 Beginner Tip</div>${esc(row.tip)}</div>
+          <div class="callout mistake"><div class="ctitle">⚠️ Indian Learner Mistake</div>${esc(row.mistake)}</div>
+        </div>
+
+        <div class="card btw">
+          <div>
+            <h3>🎯 Chapter Quiz (80%+ for Mastery)</h3>
+            <p class="xs muted">Chapter tabhi mastered hoga jab tum is row ke quiz mein 80% ya zyada score karoge!</p>
+          </div>
+          <div class="row">
+            <button class="btn btn-p" onclick="Quiz.start({title:'${esc(row.title)} Quiz',topic:'${u.script}',chId:'${row.id}',qs:Quiz.kanaQs(LESSONS.units.find(x=>x.id==='${uid}').rows.find(r=>r.id==='${row.id}'),'${u.script}')})">Start Row Quiz →</button>
+            ${nxtRow?`<button class="btn btn-s" onclick="App.go('chapter',{u:'${uid}',c:'${nxtRow.id}'})">Next Row →</button>`:''}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    if(u.type==='extended'){
+      const c=u.chapters.find(x=>x.id===chId)||u.chapters[0];
+      return `<div class="stack">${back}
+        <div class="card">
+          <span class="badge b-sak">Unit 3 • Extended Kana</span>
+          <h1 style="margin-top:6px">${esc(c.title)}</h1>
+          <p>${esc(c.intro)}</p>
+          <div class="warm sm" style="white-space:pre-line;margin-bottom:12px"><strong>📌 Rule:</strong> ${esc(c.rule)}</div>
+          <div class="stack" style="margin-bottom:12px">
+            ${c.groups.map(([nm,items,ex])=>`<div class="card" style="padding:12px"><div class="btw"><strong>${esc(nm)}</strong><button class="abtn" data-speak="${esc(ex.split(' ')[0])}">🔊 ${esc(ex.split(' ')[0])}</button></div><div class="jp" style="font-size:1.08rem;margin:6px 0">${esc(items)}</div><div class="xs muted">Example: ${esc(ex)}</div></div>`).join('')}
+          </div>
+          <div class="callout tip" style="margin-bottom:10px"><div class="ctitle">💡 Beginner Tip</div>${esc(c.tip)}</div>
+          <div class="callout mistake" style="margin-bottom:14px"><div class="ctitle">⚠️ Indian Learner Mistake</div>${esc(c.mistake)}</div>
+          <button class="btn btn-p" onclick="App.startExtQuiz('${c.id}')">🎯 Take Chapter Quiz (80% Mastery) →</button>
+        </div>
+      </div>`;
+    }
+
+    if(u.type==='grammar'){
+      const g=LESSONS.grammar.find(x=>x.id===chId)||LESSONS.grammar[0];
+      const nxt=LESSONS.grammar[g.num]; // 0-indexed next
+      return `<div class="stack">${back}
+        <div class="card">
+          <span class="badge b-sak">Grammar Chapter ${g.num} of 22</span>
+          <h1 style="margin-top:6px">${esc(g.title)}</h1>
+          <div class="warm sm" style="margin:10px 0"><strong>🤔 Kyun Seekhein?</strong> ${esc(g.why)}</div>
+          <p>${esc(g.intro)}</p>
+          <div class="card" style="background:var(--sakura-s);border-color:var(--sakura);margin:12px 0">
+            <div class="xs" style="font-weight:700;color:var(--sakura-d)">SENTENCE FORMULA</div>
+            <div class="jp" style="font-size:1.15rem;font-weight:800;margin-top:4px">${esc(g.formula)}</div>
+          </div>
+          <h3>Word-by-Word Breakdown</h3>
+          <div class="twrap" style="margin-bottom:14px"><table><tr><th>Japanese</th><th>Hinglish Meaning</th></tr>
+            ${g.bk.map(([a,b])=>`<tr><td class="jp"><strong>${esc(a)}</strong></td><td>${esc(b)}</td></tr>`).join('')}
+          </table></div>
+          <h3>Real-Life Examples</h3>
+          <div class="stack" style="margin-bottom:14px">
+            ${g.ex.map(([jp,rm,hi])=>`<div class="warm"><div class="btw"><span class="jp" style="font-size:1.18rem;font-weight:700">${esc(jp)}</span><button class="abtn" data-speak="${esc(jp)}">🔊 Suno</button></div><div class="romaji-h sm muted">${esc(rm)}</div><div class="sm"><strong>${esc(hi)}</strong></div></div>`).join('')}
+          </div>
+          <div class="callout tip" style="margin-bottom:10px"><div class="ctitle">💡 Beginner Tip</div>${esc(g.tip)}</div>
+          <div class="callout mistake" style="margin-bottom:14px"><div class="ctitle">⚠️ Common Indian Mistake</div>${esc(g.mistake)}</div>
+          <div class="card" style="border-color:var(--sakura)">
+            <h3>🎯 Chapter Practice Quiz</h3>
+            <p class="sm"><strong>${esc(g.quiz[0].q)}</strong></p>
+            <div class="stack">${g.quiz[0].o.map((opt,i)=>`<button class="qopt" onclick="App.checkMini(this,${i===g.quiz[0].a},'${g.id}','Grammar Ch.${g.num}','${esc(g.quiz[0].e)}')">${esc(opt)}</button>`).join('')}</div>
+            <div id="miniFb" style="margin-top:10px"></div>
+          </div>
+          <div class="btw" style="margin-top:14px">
+            <button class="btn btn-s btn-sm" onclick="App.go('unit',{u:'unit-5'})">All 22 Grammar Chapters</button>
+            ${nxt?`<button class="btn btn-p" onclick="App.go('chapter',{u:'unit-5',c:'${nxt.id}'})">Next: Ch.${nxt.num} →</button>`:`<button class="btn btn-p" onclick="App.go('unit',{u:'unit-10'})">Go to JLPT N5 Prep →</button>`}
+          </div>
+        </div>
+      </div>`;
+    }
+    return '';
+  },
+
+  /* ---------- UNIT 4: VOCABULARY ---------- */
+  vVocab(back){
+    const cats=['All',...new Set(LESSONS.vocabulary.map(v=>v.cat))];
+    const q=this.ui.vq.toLowerCase();
+    const list=LESSONS.vocabulary.filter(v=>(this.ui.vcat==='All'||v.cat===this.ui.vcat)&&(!q||v.jp.includes(q)||v.rom.toLowerCase().includes(q)||v.hi.toLowerCase().includes(q)));
+    return `<div class="stack">${back}
+      <div class="btw">
+        <div><h1>📖 N5 Vocabulary Builder (36 Words)</h1><p class="sm muted">Har word mein pronunciation, usage guide, example sentence aur audio!</p></div>
+        <button class="btn btn-p btn-sm" onclick="Quiz.start({title:'Vocabulary Test',topic:'Vocabulary',chId:'u4-vocab',qs:Quiz.vocabQs(10,false)})">🎯 Take Vocab Quiz</button>
+      </div>
+      <div class="card stack">
+        <input class="inp" type="search" placeholder="🔍 Search word (jaise: mizu, pani, arigatou, school)..." value="${esc(this.ui.vq)}" oninput="App.ui.vq=this.value;App.render()" aria-label="Search vocabulary">
+        <div class="tabs">${cats.map(c=>`<button class="tbtn ${this.ui.vcat===c?'active':''}" onclick="App.ui.vcat='${esc(c)}';App.render()">${esc(c)}</button>`).join('')}</div>
+      </div>
+      <div class="g2">
+        ${list.map(v=>{
+          const ok=Store.d.learnedVocab.includes(v.id);
+          return `<article class="card">
+            <div class="btw"><span class="badge b-sak">${esc(v.cat)}</span><span class="badge">${esc(v.diff)}</span></div>
+            <div class="btw" style="margin-top:8px">
+              <div><div class="jp" style="font-size:1.55rem;font-weight:800">${esc(v.jp)}</div><div class="romaji-h sm" style="color:var(--sakura);font-weight:600">${esc(v.rom)}</div></div>
+              <button class="abtn" data-speak="${esc(v.jp)}">🔊</button>
+            </div>
+            <div style="margin:6px 0"><strong>${esc(v.hi)}</strong> <span class="xs muted">(${esc(v.pron)})</span></div>
+            <p class="xs muted">${esc(v.usage)}</p>
+            <div class="warm xs">
+              <div class="btw"><span class="jp" style="font-size:.95rem">${esc(v.sent)}</span><button class="abtn" style="min-height:32px;padding:4px 10px" data-speak="${esc(v.sent)}">🔊</button></div>
+              <div class="romaji-h muted">${esc(v.sRom)}</div>
+              <div><strong>${esc(v.sHi)}</strong></div>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn ${ok?'btn-m':'btn-s'} btn-sm" onclick="App.toggleVocab('${v.id}')">${ok?'✓ Mastered':'✓ Mark Learned'}</button>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>`;
+  },
+
+  /* ---------- UNIT 6: LISTENING & SPEAKING STUDIO ---------- */
+  vListening(back){
+    const shadow=[
+      ['おはようございます','Ohayou gozaimasu','Good morning (Polite)'],
+      ['はじめまして。インドから きました。','Hajimemashite. Indo kara kimashita.','Nice to meet you. Main India se aaya hoon.'],
+      ['すみません、えきは どこですか。','Sumimasen, eki wa doko desu ka.','Excuse me, station kahan hai?'],
+      ['みずを ください。','Mizu wo kudasai.','Please paani dijiye.'],
+      ['にほんごを べんきょうしています。','Nihongo wo benkyou shite imasu.','Main Japanese padh raha hoon.']
+    ];
+    const hasMic = ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+    return `<div class="stack">${back}
+      <h1>🎧 Listening & Speaking Studio</h1>
+      <p class="muted sm">Slow (0.65x) ya Normal (1.0x) speed par suno, repeat karo aur listening tests do!</p>
+
+      <div class="card">
+        <div class="btw">
+          <h3>1. Interactive Listening Drills</h3>
+          <div class="row">
+            <button class="pill ${this.ui.lSpeed===0.65?'active':''}" onclick="App.ui.lSpeed=0.65;App.render()">🐢 Slow (0.65x)</button>
+            <button class="pill ${this.ui.lSpeed===0.9?'active':''}" onclick="App.ui.lSpeed=0.9;App.render()">🐇 Normal (0.9x)</button>
+          </div>
+        </div>
+        <div class="g3" style="margin-top:10px">
+          <button class="btn btn-p" onclick="Quiz.start({title:'Character Listening Drill',topic:'Listening',qs:Quiz.kanaQs(null,'hiragana').filter(x=>x.audioOnly).slice(0,6)})">🔊 Listen → Character</button>
+          <button class="btn btn-p" onclick="Quiz.start({title:'Word Meaning Listening',topic:'Listening',qs:Quiz.vocabQs(6,true)})">🔊 Listen → Word Meaning</button>
+          <button class="btn btn-s" onclick="Quiz.start({title:'Sentence Listening Check',topic:'Listening',qs:[{type:'mcq',tag:'Sentence Audio',prompt:'Sentence suno aur sahi matlab chuno:',audio:'わたしは がくせいです。',auto:true,audioOnly:true,opts:[{t:'Main student hoon.',ok:true},{t:'Main teacher hoon.',ok:false},{t:'Station kahan hai?',ok:false},{t:'Paani dijiye.',ok:false}],ansLbl:'わたしは がくせいです。'},{type:'mcq',tag:'Sentence Audio',prompt:'Sentence suno aur sahi matlab chuno:',audio:'これは いくらですか。',auto:true,audioOnly:true,opts:[{t:'Aapka naam kya hai?',ok:false},{t:'Yeh kitne ka hai?',ok:true},{t:'Kal test hai.',ok:false},{t:'Coffee tasty hai.',ok:false}],ansLbl:'これは いくらですか。'}]})">🔊 Listen → Sentence</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Repeat-After-Listening (Shadowing Practice)</h3>
+        <p class="xs muted">Pehle 🔊 suno, phir zor se wahi line bolne ki practice karo!</p>
+        <div class="stack" style="margin-top:10px">
+          ${shadow.map(([jp,rm,hi])=>`<div class="warm btw">
+            <div><div class="jp" style="font-size:1.12rem;font-weight:700">${esc(jp)}</div><div class="romaji-h xs muted">${esc(rm)}</div><div class="xs"><strong>${esc(hi)}</strong></div></div>
+            <div class="row">
+              <button class="abtn" data-speak="${esc(jp)}" data-rate="0.65">🐢 Slow</button>
+              <button class="abtn" data-speak="${esc(jp)}" data-rate="0.95">🔊 Normal</button>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Optional Microphone Practice</h3>
+        <p class="xs muted">Yeh feature 100% optional hai. Dhyaan dein: browser ka speech recognition sirf fun practice ke liye hai — yeh official Japanese pronunciation score nahi deta.</p>
+        ${hasMic
+          ? `<div class="row"><button class="btn btn-s btn-sm" onclick="App.tryMic()">🎤 Speak "Konnichiwa" (ja-JP)</button><span class="sm">${esc(this.ui.micMsg)}</span></div>`
+          : `<div class="callout tip">Is browser mein Web Speech Recognition available nahi hai — koi baat nahi! Upar wale Repeat-After-Listening exercises bina microphone ke perfectly kaam karte hain.</div>`}
+      </div>
+    </div>`;
+  },
+
+  /* ---------- UNIT 7: READING & WRITING CANVAS ---------- */
+  vReading(back){
+    const wList=[...ALL_H.slice(0,15),...ALL_K.slice(0,10),...LESSONS.kanji.slice(0,10)];
+    const curObj=ALL_KANA.find(x=>x.char===this.ui.wChar)||LESSONS.kanji.find(x=>x.char===this.ui.wChar);
+    return `<div class="stack">${back}
+      <h1>✍️ Reading & Writing Lab</h1>
+
+      <div class="card">
+        <h2>1. Interactive Writing Practice Canvas</h2>
+        <p class="sm muted">Ungli (touch) ya mouse se trace karo! Character select karo aur stroke order follow karo.</p>
+        <div class="tabs" style="margin-bottom:12px">
+          ${wList.map(x=>`<button class="tbtn jp ${this.ui.wChar===x.char?'active':''}" onclick="App.ui.wChar='${x.char}';App.render()">${x.char}</button>`).join('')}
+        </div>
+        <div class="g2" style="align-items:center">
+          <div>
+            <div class="cwrap">
+              <div class="cgrid"></div>
+              <div id="cGhost" class="cghost">${this.ui.wChar}</div>
+              <canvas id="wCanvas" aria-label="Japanese character writing practice canvas"></canvas>
+            </div>
+            <div class="row" style="justify-content:center;margin-top:10px">
+              <button class="btn btn-s btn-sm" onclick="Pad.undo()">↩ Undo</button>
+              <button class="btn btn-s btn-sm" onclick="Pad.clear()">🗑️ Clear</button>
+              <button class="btn btn-s btn-sm" onclick="Pad.toggleGhost()">👁️ Guide</button>
+              <button class="abtn" data-speak="${this.ui.wChar}">🔊</button>
+            </div>
+          </div>
+          <div class="warm">
+            <h3 class="jp" style="font-size:2rem">${this.ui.wChar} <span class="sm muted">(${curObj?esc(curObj.romaji||curObj.meaning):''})</span></h3>
+            <p class="sm"><strong>Strokes:</strong> ${curObj?curObj.strokes:''}</p>
+            <p class="sm"><strong>Stroke Guide:</strong> ${curObj?esc(curObj.guide):''}</p>
+            <p class="xs muted">Tip: Pehle guide ON rakh kar 3 baar trace karo, phir "👁️ Guide" OFF karke bina dekhe likho!</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>2. Progressive Beginner Reading Passages</h2>
+      ${LESSONS.reading.map(r=>{
+        const tg=this.ui.rt[r.id]||{rom:true,w:false,hi:false};
+        return `<article class="card">
+          <div class="btw"><span class="badge b-sak">${esc(r.lvl)}</span><button class="abtn" data-speak="${esc(r.jp)}">🔊 Listen Passage</button></div>
+          <h3 style="margin-top:6px">${esc(r.title)}</h3>
+          <p class="jp" style="font-size:1.18rem;white-space:pre-line;background:var(--warm);padding:12px;border-radius:12px">${esc(r.jp)}</p>
+          <div class="row" style="margin-bottom:10px">
+            <button class="pill ${tg.rom?'active':''}" onclick="App.flipRT('${r.id}','rom')">Romaji</button>
+            <button class="pill ${tg.w?'active':''}" onclick="App.flipRT('${r.id}','w')">Word Meanings</button>
+            <button class="pill ${tg.hi?'active':''}" onclick="App.flipRT('${r.id}','hi')">Hinglish Translation</button>
+          </div>
+          ${tg.rom?`<p class="sm muted" style="white-space:pre-line">${esc(r.rom)}</p>`:''}
+          ${tg.w?`<div class="row" style="margin-bottom:10px">${r.words.map(([a,b])=>`<span class="badge"><span class="jp">${esc(a)}</span> = ${esc(b)}</span>`).join('')}</div>`:''}
+          ${tg.hi?`<div class="callout tip" style="white-space:pre-line;margin-bottom:10px">${esc(r.hi)}</div>`:''}
+          <div class="warm">
+            <div class="sm"><strong>Comprehension Check:</strong> ${esc(r.q.t)}</div>
+            <div class="row" style="margin-top:8px">${r.q.o.map((o,i)=>`<button class="btn btn-s btn-sm" onclick="App.toast(${i===r.q.a}? '${esc(r.q.e)}' : 'Dobara passage padho aur try karo!')">${esc(o)}</button>`).join('')}</div>
+          </div>
+        </article>`;
+      }).join('')}
+    </div>`;
+  },
+
+  /* ---------- UNIT 8: BASIC N5 KANJI ---------- */
+  vKanji(back, prereqBox){
+    return `<div class="stack">${back}
+      <div class="btw">
+        <div><h1>漢 Basic N5 Kanji (15 Essential)</h1><p class="sm muted">Verified stroke counts, readings, Hinglish memory stories aur examples!</p></div>
+        <button class="btn btn-p btn-sm" onclick="App.startKanjiQuiz()">🎯 Kanji Quiz</button>
+      </div>
+      ${prereqBox}
+      <div class="g3">
+        ${LESSONS.kanji.map(k=>{
+          const ok=Store.d.learnedKanji.includes(k.id);
+          return `<article class="card">
+            <div class="btw"><span class="badge b-sak">${k.strokes} strokes</span><button class="abtn" data-speak="${k.char}">🔊</button></div>
+            <div style="text-align:center;margin:8px 0"><div class="jp" style="font-size:3.5rem;font-weight:700;line-height:1.1">${k.char}</div><strong>${esc(k.meaning)}</strong></div>
+            <div class="xs"><strong>On:</strong> ${esc(k.on)}<br><strong>Kun:</strong> ${esc(k.kun)}</div>
+            <p class="xs muted" style="margin-top:6px"><strong>Story:</strong> ${esc(k.story)}</p>
+            <p class="xs muted"><strong>Strokes:</strong> ${esc(k.guide)}</p>
+            <div class="warm xs"><strong>Vocab:</strong> ${esc(k.vocab)}<div style="margin-top:4px" class="jp">${esc(k.sent)}</div><div class="romaji-h muted">${esc(k.sRom)}</div><div>${esc(k.sHi)}</div></div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn ${ok?'btn-m':'btn-s'} btn-sm" onclick="App.toggleKanji('${k.id}')">${ok?'✓ Learned':'✓ Mark Learned'}</button>
+              <button class="btn btn-g btn-sm" onclick="App.openWrite('${k.char}')">✍️ Trace</button>
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>`;
+  },
+
+  /* ---------- UNIT 9: REAL-LIFE DIALOGUES ---------- */
+  vDialogues(back){
+    return `<div class="stack">${back}
+      <h1>💬 Real-Life Japanese (10 Situations)</h1>
+      <p class="muted sm">Har line par 🔊 tap karke suno aur real Japan mein kaise baat karte hain seekho!</p>
+      ${LESSONS.dialogues.map(d=>`<article class="card">
+        <h3>${esc(d.title)}</h3>
+        <p class="xs muted">${esc(d.set)}</p>
+        <div class="stack" style="margin:10px 0">
+          ${d.lines.map(([sp,side,jp,rm,hi])=>`<div class="bubble ${side==='b'?'b':''}">
+            <div class="btw"><strong class="xs">${esc(sp)}</strong><button class="abtn" style="min-height:32px;padding:4px 10px" data-speak="${esc(jp)}">🔊</button></div>
+            <div class="jp" style="font-size:1.08rem;font-weight:700;margin:3px 0">${esc(jp)}</div>
+            <div class="romaji-h xs muted">${esc(rm)}</div>
+            <div class="sm">${esc(hi)}</div>
+          </div>`).join('')}
+        </div>
+        <div class="callout tip"><div class="ctitle">🇯🇵 Cultural Tip</div>${esc(d.note)}</div>
+      </article>`).join('')}
+    </div>`;
+  },
+
+  /* ---------- UNIT 10: JLPT N5 PREP ---------- */
+  vN5Prep(back){
+    const st=this.stats();
+    return `<div class="stack">${back}
+      <h1>🏆 JLPT N5 Preparation Center</h1>
+      <div class="callout"><div class="ctitle">📌 Important Note</div>TAKUMÍ.jp aapko absolute zero se strong JLPT N5 foundation taiyaar karwata hai. Hum official JLPT certification claim nahi karte aur exam result guarantee nahi karte — aapki regular practice hi aapki sabse badi taqat hai!</div>
+      <div class="g2">
+        <div class="card">
+          <h3>🚀 Mixed Mock Examinations</h3>
+          <p class="sm muted">Kana + Vocab + Grammar + Kanji + Reading + Sentence Arrangement sab ek saath!</p>
+          <div class="stack">
+            <button class="btn btn-p" onclick="Quiz.startN5Mock(180)">⏱️ Timed N5 Mock Test (3 Mins)</button>
+            <button class="btn btn-s" onclick="Quiz.startN5Mock(0)">📝 Untimed N5 Practice Exam</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📊 Topic-Wise Readiness</h3>
+          <div class="sm stack">
+            <div>Hiragana Learned: <strong>${Store.d.learnedChars.filter(x=>x.startsWith('hiragana_')).length}/46</strong></div>
+            <div>Katakana Learned: <strong>${Store.d.learnedChars.filter(x=>x.startsWith('katakana_')).length}/46</strong></div>
+            <div>N5 Vocabulary: <strong>${Store.d.learnedVocab.length}/36</strong></div>
+            <div>Grammar Mastered: <strong>${LESSONS.grammar.filter(g=>Store.d.completed.includes(g.id)).length}/22</strong></div>
+            <div>Basic Kanji: <strong>${Store.d.learnedKanji.length}/15</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📜 Recent Quiz & Mock Scores</h3>
+        ${Store.d.quizHist.length?`<div class="twrap"><table><tr><th>Test</th><th>Topic</th><th>Score</th><th>Date</th></tr>
+          ${Store.d.quizHist.slice(0,8).map(h=>`<tr><td>${esc(h.title)}</td><td>${esc(h.topic)}</td><td><span class="badge ${h.pct>=80?'b-mint':'b-warn'}">${h.pct}% (${h.ok}/${h.tot})</span></td><td class="xs muted">${esc(h.d)}</td></tr>`).join('')}
+        </table></div>`:`<p class="sm muted">Abhi koi mock test nahi diya. Upar se apna pehla test shuru karo!</p>`}
+      </div>
+    </div>`;
+  },
+
+  /* ---------- QUIZ HUB & ACTIVE QUIZ RENDERER ---------- */
+  vQuizHub(){
+    return `<div class="stack">
+      <h1>🎯 Practice & Quiz Arena</h1>
+      <p class="muted sm">Apni learning test karo! Har galat jawab par Hinglish explanation milegi.</p>
+      <div class="g2">
+        <div class="card"><h3>あ Hiragana Challenge</h3><p class="sm muted">Recognition, Audio aur Word arrangement.</p><button class="btn btn-p btn-sm" onclick="Quiz.start({title:'Hiragana Mixed Quiz',topic:'Hiragana',qs:Quiz.kanaQs(null,'hiragana')})">Start Quiz</button></div>
+        <div class="card"><h3>ア Katakana Challenge</h3><p class="sm muted">Loanwords + Hiragana vs Katakana drills.</p><button class="btn btn-p btn-sm" onclick="Quiz.start({title:'Katakana Mixed Quiz',topic:'Katakana',qs:Quiz.kanaQs(null,'katakana')})">Start Quiz</button></div>
+        <div class="card"><h3>📖 Vocabulary Test</h3><p class="sm muted">Meaning aur Audio-to-Meaning challenges.</p><button class="btn btn-p btn-sm" onclick="Quiz.start({title:'N5 Vocabulary Quiz',topic:'Vocabulary',qs:Quiz.vocabQs(8,false)})">Start Quiz</button></div>
+        <div class="card"><h3>⏱️ 60-Second Speed Challenge</h3><p class="sm muted">Tezi se kana pehchaano timer ke saath!</p><button class="btn btn-p btn-sm" onclick="Quiz.start({title:'60s Kana Speed Run',topic:'Timed',timed:60,qs:Quiz.kanaQs(null,'hiragana')})">Start Timed Quiz</button></div>
+        <div class="card"><h3>🧩 Grammar Mixed Quiz</h3><p class="sm muted">Particles, tense, adjectives aur requests.</p><button class="btn btn-p btn-sm" onclick="App.startGrammarMixed()">Start Quiz</button></div>
+        <div class="card"><h3>🏆 JLPT N5 Full Mixed Mock</h3><p class="sm muted">Sabhi topics ka complete N5 style test.</p><button class="btn btn-p btn-sm" onclick="Quiz.startN5Mock(180)">Start N5 Mock</button></div>
+      </div>
+    </div>`;
+  },
+
+  renderQuiz(){
+    const el=document.getElementById('view'), c=Quiz.cur;
+    if(!el||!c) return;
+    if(c.done){
+      const r=c.res, pass=r.pct>=80;
+      const revTopics=[...new Set(c.mistakes.map(m=>m.q.tag))];
+      el.innerHTML=`<div class="card stack" style="max-width:620px;margin:0 auto">
+        <div style="text-align:center">
+          <div style="font-size:3rem">${pass?'🎉':'💪'}</div>
+          <h2>${esc(c.title)} — Result</h2>
+          <div class="snum" style="font-size:2.4rem">${r.pct}%</div>
+          <p class="sm">${pass?'Shabaash! Tumne 80%+ score karke yeh topic master kar liya!':'Achhi koshish! 80%+ score karke mastery unlock karne ke liye ek baar aur try karo.'}</p>
+        </div>
+        <div class="g4">
+          <div class="stat"><span class="xs muted">Total</span><strong>${r.tot}</strong></div>
+          <div class="stat"><span class="xs muted">Correct</span><strong style="color:var(--mint-d)">${r.ok}</strong></div>
+          <div class="stat"><span class="xs muted">Wrong</span><strong style="color:var(--err-t)">${r.no}</strong></div>
+          <div class="stat"><span class="xs muted">Time</span><strong>${r.sec}s</strong></div>
+        </div>
+        ${revTopics.length?`<div class="callout mistake"><div class="ctitle">📌 Revision Needed In:</div>${revTopics.map(t=>`<span class="badge">${esc(t)}</span>`).join(' ')}</div>`:''}
+        ${c.revMode && c.mistakes.length?`<div class="stack"><h3>Review Your Mistakes</h3>${c.mistakes.map(m=>`<div class="warm sm"><div><strong>Q:</strong> ${esc(m.q.prompt)}</div><div style="color:var(--err-t)">Your answer: ${esc(m.picked)}</div><div style="color:var(--mint-d)">Correct: ${esc(m.q.ansLbl||m.q.ans)}</div></div>`).join('')}</div>`:''}
+        <div class="row" style="justify-content:center">
+          <button class="btn btn-p" onclick="Quiz.start(Quiz.cur.origCfg)">🔄 Retry Quiz</button>
+          ${c.mistakes.length?`<button class="btn btn-s" onclick="Quiz.cur.revMode=!Quiz.cur.revMode;App.renderQuiz()">🔍 Review Mistakes (${c.mistakes.length})</button>`:''}
+          <button class="btn btn-g" onclick="App.go('learn')">📚 Next Lesson</button>
+        </div>
+      </div>`;
+      return;
+    }
+
+    const q=c.qs[c.i], pct=Math.round(((c.i)/c.qs.length)*100);
+    el.innerHTML=`<div class="card stack" style="max-width:640px;margin:0 auto">
+      <div class="btw">
+        <span class="badge b-sak">${esc(q.tag)} • Q${c.i+1}/${c.qs.length}</span>
+        <div class="row">
+          ${c.timed?`<span id="qTimer" class="badge b-warn">⏱️ ${c.rem}s</span>`:''}
+          <button class="btn btn-g btn-sm" onclick="App.go('quiz')">✕ Exit</button>
+        </div>
+      </div>
+      <div class="pbar"><div class="pfill" style="width:${pct}%"></div></div>
+      <h3>${esc(q.prompt)}</h3>
+      ${q.big?`<div style="text-align:center"><div class="jp" style="font-size:3.8rem;font-weight:800">${esc(q.big)}</div>${q.sub?`<div class="romaji-h sm muted">${esc(q.sub)}</div>`:''}</div>`:''}
+      ${q.audio?`<div style="text-align:center"><button class="abtn" data-speak="${esc(q.audio)}">🔊 ${q.audioOnly?'Play Audio':'Listen'}</button></div>`:''}
+
+      ${q.type==='mcq'
+        ? `<div class="stack">${q.opts.map((o,idx)=>{
+            let cls='';
+            if(c.answered){ if(o.ok) cls='ok'; else if(idx===c.chosen) cls='no'; }
+            return `<button class="qopt ${cls}" ${c.answered?'disabled':''} onclick="Quiz.pick(${idx})"><span class="${o.jp?'jp':''}" style="${o.jp?'font-size:1.45rem':''}">${esc(o.t)}</span>${c.answered&&o.ok?'<span>✓</span>':''}</button>`;
+          }).join('')}</div>`
+        : `<div class="stack">
+            <div class="tbank">${c.selTiles.length?c.selTiles.map(id=>{const t=q.tiles.find(x=>x.id===id);return `<button class="wtile jp" onclick="Quiz.tile(${id})">${esc(t.t)}</button>`;}).join(''):`<span class="xs muted">Neeche se tiles tap karke yahan arrange karo...</span>`}</div>
+            <div class="row">${q.tiles.filter(t=>!c.selTiles.includes(t.id)).map(t=>`<button class="wtile jp" onclick="Quiz.tile(${t.id})">${esc(t.t)}</button>`).join('')}</div>
+            ${!c.answered?`<button class="btn btn-p" onclick="Quiz.checkArr()" ${c.selTiles.length?'':'disabled'}>Check Answer</button>`:''}
+          </div>`
+      }
+
+      ${c.fb?`<div class="callout ${c.fb.ok?'tip':'err'}">${esc(c.fb.txt)}</div>
+        <button class="btn btn-p" onclick="Quiz.next()">${c.i+1>=c.qs.length?'See Results →':'Next Question →'}</button>`:''}
+    </div>`;
+  },
+
+  /* ---------- SMART SRS FLASHCARDS ---------- */
+  buildSrsQueue(){
+    const all=SRS.all(), f=this.ui.sf;
+    let list=all.filter(c=>f==='all'||c.u===f||(f==='due'&&(SRS.status(c.id)==='due'||SRS.status(c.id)==='learning'))||(f==='rev'&&Store.d.revList.includes(c.id)));
+    // Prioritize due & learning over mastered
+    const ord={due:0,learning:1,new:2,mastered:3};
+    list.sort((a,b)=>ord[SRS.status(a.id)]-ord[SRS.status(b.id)]);
+    this.ui.sq=list; this.ui.si=0; this.ui.sFlip=false;
+  },
+  vCards(){
+    const all=SRS.all(), st=SRS.stats(all), q=this.ui.sq;
+    const card=q[this.ui.si];
+    const filters=[['all','All'],['due','Due / Learning'],['hiragana','Hiragana'],['katakana','Katakana'],['vocab','Vocabulary'],['kanji','Kanji'],['rev','Saved Revision']];
+    return `<div class="stack">
+      <div class="btw"><h1>🃏 Smart Flashcards (SRS)</h1><button class="btn btn-s btn-sm" onclick="App.shuffleCards()">🔀 Shuffle</button></div>
+      <div class="g4">
+        <div class="stat"><span class="xs muted">🆕 New</span><strong>${st.new}</strong></div>
+        <div class="stat"><span class="xs muted">📘 Learning</span><strong>${st.learning}</strong></div>
+        <div class="stat"><span class="xs muted">⏰ Due</span><strong style="color:var(--sakura)">${st.due}</strong></div>
+        <div class="stat"><span class="xs muted">🏆 Mastered</span><strong style="color:var(--mint-d)">${st.mastered}</strong></div>
+      </div>
+      <div class="tabs">${filters.map(([k,l])=>`<button class="tbtn ${this.ui.sf===k?'active':''}" onclick="App.ui.sf='${k}';App.buildSrsQueue();App.render()">${l}</button>`).join('')}</div>
+      ${card ? `
+        <div class="stage">
+          <div class="fcard ${this.ui.sFlip?'flipped':''}" onclick="App.ui.sFlip=!App.ui.sFlip;App.render()">
+            <div class="fface">
+              <div class="btw"><span class="badge b-sak">${esc(card.lbl)} • ${SRS.status(card.id).toUpperCase()}</span><span class="xs muted">${this.ui.si+1}/${q.length}</span></div>
+              <div style="text-align:center;margin:14px 0">
+                <div class="jp" style="font-size:${card.f.length>3?'2.2rem':'5.2rem'};font-weight:800">${esc(card.f)}</div>
+                <div class="romaji-h sm muted" style="margin-top:6px">${esc(card.sub)}</div>
+              </div>
+              <div class="btw"><button class="abtn" data-speak="${esc(card.sp)}">🔊 Pronounce</button><span class="xs muted">👆 Tap to Flip</span></div>
+            </div>
+            <div class="fface fback">
+              <div class="btw"><strong class="jp" style="font-size:1.3rem">${esc(card.f)}</strong><button class="abtn" data-speak="${esc(card.sp)}">🔊</button></div>
+              <div style="margin:12px 0"><h3>${esc(card.bt)}</h3><p class="sm muted" style="white-space:pre-line">${esc(card.bb)}</p></div>
+              <div class="xs muted">Apni performance neeche rate karo — SRS agla review schedule karega!</div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="btn btn-g btn-sm" onclick="App.stepSrs(-1)">← Prev</button>
+          <button class="btn btn-d btn-sm" onclick="App.rateSrs('${card.id}',false)">🔁 Need Practice</button>
+          <button class="btn btn-m btn-sm" onclick="App.rateSrs('${card.id}',true)">✅ Know It</button>
+          <button class="btn btn-g btn-sm" onclick="App.stepSrs(1)">Next →</button>
+        </div>
+      ` : `<div class="card" style="text-align:center"><p class="muted">Is filter mein abhi koi card nahi hai! Doosra filter chuno.</p></div>`}
+    </div>`;
+  },
+
+  /* ---------- BEGINNER GUIDE ---------- */
+  vGuide(){
+    const secs=[
+      ['1. Japanese Ke 3 Writing Systems','Japanese mein 3 scripts saath chalti hain: Hiragana (46 curves — native words & grammar), Katakana (46 sharp lines — foreign words jaise India, Coffee, aapka naam), aur Kanji (meaning symbols jaise 山 = pahad). Ghabrao mat — Hiragana aur Katakana ke sounds 100% same hain!'],
+      ['2. Hiragana Kya Hai?','Hiragana Japanese ki ABCD hai. Har character ek syllable hota hai (jaise あ=a, か=ka). Sabse pehle Unit 1 mein 46 Hiragana seekho!'],
+      ['3. Katakana Kya Hai?','Wahi 46 sounds sharp design mein. Japan ke restaurant menus, signboards, technology aur aapke apne naam Katakana mein likhe jaate hain.'],
+      ['4. Kanji Kya Hai?','Purani drawings se bane symbols jo seedha meaning dikhate hain (jaise 人 = insaan, 水 = paani). JLPT N5 ke liye sirf ~80-100 basic Kanji lagti hain.'],
+      ['5. Pronunciation & Hindi Connection','Indian students ke liye bada fayda: Japanese ke 5 vowels (a, i, u, e, o) Hindi ke अ/आ, इ, उ, ए, ओ ke bahut kareeb hain. Soft "त" (ta) aur "द" (da) bolo, aur Hindi ki tarah verb hamesha sentence ke end mein rakho!'],
+      ['6. Daily 20-Minute Routine','• 5 min: Cards tab mein purane flashcards revise karo.\n• 10 min: Aaj ka 1 chapter seekho + audio suno + Writing Pad par likho.\n• 5 min: Chapter Quiz (80%+ score = Mastery!).'],
+      ['7. Galtiyan Karna Bilkul Normal Hai!','Nayi script seekhte waqt シ vs ツ ya は vs ほ mein galti hona 100% natural hai. Har galti par TAKUMÍ.jp aapko pyaar se samjhayega — bas roz 15 minute aate raho!'],
+      ['8. Is Website Ko Best Kaise Use Karein','Step 1: Unit 0 (Foundation) padho.\nStep 2: Unit 1 (Hiragana) aur Unit 2 (Katakana) complete karo.\nStep 3: Unit 3, 4, 5 se apni Vocabulary & Grammar strong karo.\nStep 4: Upar "Aa Romaji" button ko OFF karke asli Japanese padhne ki aadat daalo!']
+    ];
+    return `<div class="stack">
+      <div class="hero">
+        <span class="badge b-sak">🧭 Complete Beginner Roadmap</span>
+        <h1 style="margin-top:8px">Pehli Baar Japanese Seekh Rahe Ho? Yahan Se Shuru Karo!</h1>
+        <p class="muted">Zero confusion, sirf simple Hinglish guidance.</p>
+        <button class="btn btn-p" onclick="App.go('unit',{u:'unit-0'})">▶ Start Unit 0 Now</button>
+      </div>
+      <div class="g2">${secs.map(([t,b])=>`<article class="card"><h3>${t}</h3><p class="sm muted" style="white-space:pre-line">${b}</p></article>`).join('')}</div>
+    </div>`;
+  },
+
+  /* ---------- PROFILE, SETTINGS, EXPORT/IMPORT & ZIP DOWNLOAD ---------- */
+  vProfile(){
+    const p=Store.d.profile, st=this.stats();
+    return `<div class="stack">
+      <h1>👤 Learner Profile & Settings</h1>
+      <div class="callout tip"><div class="ctitle">💾 Local Storage Notice</div>Aapki saari progress is browser/device ke localStorage mein safely save hoti hai (mandatory login nahi chahiye). Yeh devices ke beech auto-sync nahi hoti — doosre phone/laptop par move karne ke liye neeche <strong>Export Progress JSON</strong> use karein!</div>
+
+      <div class="g2">
+        <div class="card stack">
+          <h3>Personal Preferences</h3>
+          <label class="sm"><strong>Aapka Naam</strong><input class="inp" value="${esc(p.name)}" onchange="Store.d.profile.name=this.value.trim()||'Learner';Store.save();App.toast('Naam updated!')"></label>
+          <label class="sm"><strong>Daily Target (Items/Day)</strong>
+            <select class="sel" onchange="Store.d.profile.dailyGoal=Number(this.value);Store.save();App.toast('Daily goal updated!')">
+              ${[5,10,20].map(n=>`<option value="${n}" ${p.dailyGoal===n?'selected':''}>${n} items / din</option>`).join('')}
+            </select>
+          </label>
+          <label class="sm"><strong>Audio Speaking Speed (${p.audioRate}x)</strong>
+            <input type="range" min="0.6" max="1.2" step="0.1" value="${p.audioRate}" style="width:100%" oninput="Store.d.profile.audioRate=Number(this.value);Store.save();App.render()">
+          </label>
+          <div class="row">
+            <button class="btn btn-s btn-sm" onclick="App.toggleTheme()">${p.theme==='dark'?'☀️ Switch to Light':'🌙 Switch to Dark'}</button>
+            <button class="btn btn-s btn-sm" onclick="App.toggleRomaji()">Romaji: ${p.showRomaji?'ON':'OFF'}</button>
+            <button class="btn btn-s btn-sm" onclick="Store.d.profile.autoPronounce=!Store.d.profile.autoPronounce;Store.save();App.render()">Auto-Audio: ${p.autoPronounce?'ON':'OFF'}</button>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <h3>📊 Learning Summary</h3>
+          <div class="sm">Level: <strong>${st.lvl}</strong></div>
+          <div class="sm">XP: <strong>${Store.d.xp}</strong> | Streak: <strong>${Store.d.streak} din</strong></div>
+          <div class="sm">Mastered Chapters: <strong>${st.done}/${st.tot} (${st.pct}%)</strong></div>
+          <div class="sm">Learned Kana: <strong>${Store.d.learnedChars.length}/92</strong> | Vocab: <strong>${Store.d.learnedVocab.length}/36</strong> | Kanji: <strong>${Store.d.learnedKanji.length}/15</strong></div>
+          <hr style="border:none;border-top:1px solid var(--bdr);margin:6px 0">
+          <h3>📦 Backup, Import & Project ZIP</h3>
+          <div class="row">
+            <button class="btn btn-p btn-sm" onclick="ZipBuilder.downloadSiteZip()">📦 Download Project (.ZIP)</button>
+            <button class="btn btn-s btn-sm" onclick="App.exportJSON()">⬇️ Export Progress</button>
+            <label class="btn btn-s btn-sm" style="cursor:pointer">⬆️ Import Progress<input type="file" accept=".json" hidden onchange="App.importJSON(this)"></label>
+          </div>
+          <button class="btn btn-d btn-sm" style="margin-top:6px" onclick="App.confirmReset()">🗑️ Reset All Progress</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  /* ---------- INTERACTION HANDLERS ---------- */
+  selCard(i){
+    this.ui.cIdx=i; this.ui.cFlip=false; this.render();
+    if(Store.d.profile.autoPronounce){
+      const u=LESSONS.units.find(x=>x.id===this.p.u), r=u?.rows.find(x=>x.id===this.p.c);
+      if(r?.chars[i]) Audio.speak(r.chars[i].char);
+    }
+  },
+  flipCard(){ this.ui.cFlip=!this.ui.cFlip; this.render(); },
+  toggleLearned(id, ch){
+    const arr=Store.d.learnedChars, p=arr.indexOf(id);
+    if(p>=0){ arr.splice(p,1); Store.save(); this.toast(`${ch} removed from learned`); }
+    else{ arr.push(id); Store.addXP(10, `Learned character ${ch}`); this.toast(`Shabaash! ${ch} learned! 🎉`); }
+    this.render();
+  },
+  toggleRev(id){
+    const arr=Store.d.revList, p=arr.indexOf(id);
+    if(p>=0){ arr.splice(p,1); this.toast('Removed from revision list'); }
+    else{ arr.push(id); this.toast('Added to revision list ⭐'); }
+    Store.save(); this.render();
+  },
+  toggleVocab(id){
+    const arr=Store.d.learnedVocab, p=arr.indexOf(id);
+    if(p>=0) arr.splice(p,1); else{ arr.push(id); Store.addXP(10,'Mastered a vocabulary word'); }
+    Store.save(); this.render();
+  },
+  toggleKanji(id){
+    const arr=Store.d.learnedKanji, p=arr.indexOf(id);
+    if(p>=0) arr.splice(p,1); else{ arr.push(id); Store.addXP(15,'Learned an N5 Kanji'); }
+    Store.save(); this.render();
+  },
+  openWrite(ch){ this.ui.wChar=ch; this.go('unit',{u:'unit-7'}); },
+  flipRT(id, k){ if(!this.ui.rt[id]) this.ui.rt[id]={rom:true,w:false,hi:false}; this.ui.rt[id][k]=!this.ui.rt[id][k]; this.render(); },
+  checkMini(btn, isOk, chId, label, exp){
+    const box=document.getElementById('miniFb');
+    btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+    btn.classList.add(isOk?'ok':'no');
+    if(isOk){
+      Store.markDone(chId, 100, label);
+      if(box) box.innerHTML=`<div class="callout tip">${esc(exp)} (+50 XP Mastery!)</div>`;
+    }else{
+      if(box) box.innerHTML=`<div class="callout err">Arre, thodi galti ho gayi! Dobara try karne ke liye chapter refresh karo ya explanation padho: ${esc(exp)}</div>`;
+    }
+  },
+  startExtQuiz(cid){
+    const c=LESSONS.units[3].chapters.find(x=>x.id===cid); if(!c) return;
+    const allR=['ga','ji','de','ba','go','pa','pi','pu','pe','po','kya','sha','cho','ju','ryo','kitte','gakkou','obaasan','koohii','chotto','shi','tsu','so','n','ru'];
+    const qs=c.quiz.map(([jp,rm])=>({
+      type:'mcq',tag:'Extended Kana',prompt:'Is sound ka sahi Romaji kya hai?',big:jp,audio:jp,
+      opts:shuf([rm,...shuf(allR.filter(x=>x!==rm)).slice(0,3)]).map(t=>({t,ok:t===rm})),ansLbl:`${jp} (${rm})`
+    }));
+    Quiz.start({title:c.title,topic:'Extended Kana',chId:c.id,qs});
+  },
+  startGrammarMixed(){
+    const qs=shuf(LESSONS.grammar).slice(0,8).map(g=>{
+      const q=g.quiz[0];
+      return {type:'mcq',tag:`Grammar Ch.${g.num}`,prompt:q.q,opts:q.o.map((t,i)=>({t,ok:i===q.a})),exp:q.e,ansLbl:q.o[q.a]};
+    });
+    Quiz.start({title:'Grammar Mixed Quiz',topic:'Grammar',qs});
+  },
+  startKanjiQuiz(){
+    const qs=shuf(LESSONS.kanji).slice(0,8).map(k=>{
+      const o=shuf(LESSONS.kanji.filter(x=>x.id!==k.id)).slice(0,3);
+      return {type:'mcq',tag:'N5 Kanji',prompt:'Is Kanji ka matlab kya hai?',big:k.char,audio:k.char,
+        opts:shuf([k,...o]).map(x=>({t:x.meaning,ok:x.id===k.id})),ansLbl:`${k.char} = ${k.meaning}`};
+    });
+    Quiz.start({title:'Basic N5 Kanji Quiz',topic:'Kanji',chId:'u8-kanji',qs});
+  },
+  stepSrs(d){
+    if(!this.ui.sq.length) return;
+    this.ui.si=(this.ui.si+d+this.ui.sq.length)%this.ui.sq.length;
+    this.ui.sFlip=false; this.render();
+    if(Store.d.profile.autoPronounce) Audio.speak(this.ui.sq[this.ui.si].sp);
+  },
+  rateSrs(id, ok){ SRS.mark(id,ok); this.toast(ok?'Mastery upgraded! ✅':'Revision mein schedule kar diya! 🔁'); this.stepSrs(1); },
+  shuffleCards(){ this.ui.sq=shuf(this.ui.sq); this.ui.si=0; this.ui.sFlip=false; this.toast('Cards shuffled 🔀'); this.render(); },
+  tryMic(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
+    try{
+      const r=new SR(); r.lang='ja-JP'; this.ui.micMsg='🎙️ Listening... "Konnichiwa" bolo!'; this.render();
+      r.onresult=(e)=>{ this.ui.micMsg=`Sunai diya: "${e.results[0][0].transcript}" (Practice complete!)`; this.render(); };
+      r.onerror=()=>{ this.ui.micMsg='Mic permission nahi mili ya speech detect nahi hua.'; this.render(); };
+      r.start();
+    }catch(e){ this.ui.micMsg='Mic start nahi ho saka.'; this.render(); }
+  },
+  exportJSON(){
+    const blob=new Blob([JSON.stringify(Store.d,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`takumi-jp-backup-${today()}.json`; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500); this.toast('Progress backup downloaded! ⬇️');
+  },
+  importJSON(input){
+    const f=input.files?.[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      try{ Store.d=Store.clean(JSON.parse(rd.result)); Store.save(); this.applyPrefs(); this.render(); this.toast('Progress successfully restored! 🎉'); }
+      catch(e){ this.toast('Invalid backup JSON file!'); }
+    };
+    rd.readAsText(f);
+  },
+  confirmReset(){
+    this.modal('Reset All Progress?','Kya aap sach mein apni saari TAKUMÍ.jp progress (XP, streak, learned characters, quiz history) delete karna chahte hain?',()=>{
+      Store.reset(); this.applyPrefs(); this.go('home'); this.toast('Progress reset ho gayi.');
+    });
+  }
+};
+
+window.App=App; window.Quiz=Quiz; window.Pad=Pad; window.ZipBuilder=ZipBuilder;
+window.LESSONS=LESSONS; window.Store=Store;
+document.addEventListener('DOMContentLoaded',()=>App.init());
+})();
+</script>
+</body>
+</html>
+```
